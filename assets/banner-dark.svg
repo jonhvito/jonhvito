@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="220" viewBox="0 0 1000 220" role="img" aria-labelledby="banner-title banner-desc">
+  <title id="banner-title">João Victor</title>
+  <desc id="banner-desc">Software, Dados e Estatística. UFPB, UNICIVE e GEDAD / TJPB.</desc>
+  <defs>
+    <linearGradient id="area-dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#58C4DC" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#58C4DC" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="998" height="218" rx="16" fill="#0D1117" stroke="#30363D" />
+  <rect x="52" y="44" width="4" height="132" rx="2" fill="#58C4DC" />
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="76" y="90" fill="#E6EDF3" font-size="44" font-weight="700" letter-spacing="-0.5">João Victor</text>
+    <text x="76" y="124" fill="#58C4DC" font-size="20" font-weight="500">Software · Dados · Estatística</text>
+  </g>
+  <g>
+    <rect x="76" y="144" width="256" height="28" rx="14" fill="#161B22" stroke="#30363D" />
+    <text x="204" y="162" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8B949E">UFPB · UNICIVE · GEDAD / TJPB</text>
+  </g>
+  <g fill="none" stroke="#30363D" stroke-width="1">
+    <path d="M640 52V168H946" />
+    <path d="M640 91H946M640 130H946M716 52V168M793 52V168M870 52V168" opacity="0.5" />
+  </g>
+  <g fill="#30363D" opacity="0.55">
+    <circle cx="678" cy="71" r="1.5" />
+    <circle cx="754" cy="71" r="1.5" />
+    <circle cx="831" cy="71" r="1.5" />
+    <circle cx="908" cy="71" r="1.5" />
+    <circle cx="678" cy="110" r="1.5" />
+    <circle cx="754" cy="110" r="1.5" />
+    <circle cx="831" cy="110" r="1.5" />
+    <circle cx="908" cy="110" r="1.5" />
+  </g>
+  <path d="M664 146 L728 122 L793 132 L858 84 L924 64 L924 168 L664 168 Z" fill="url(#area-dark)" />
+  <path d="M664 146 L728 122 L793 132 L858 84 L924 64" fill="none" stroke="#58C4DC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" />
+  <g fill="#58C4DC" opacity="0.22">
+    <circle cx="858" cy="84" r="8" />
+    <circle cx="924" cy="64" r="9" />
+  </g>
+  <g fill="#0D1117" stroke="#58C4DC" stroke-width="2.2">
+    <circle cx="664" cy="146" r="4" />
+    <circle cx="728" cy="122" r="4" />
+    <circle cx="793" cy="132" r="4" />
+    <circle cx="858" cy="84" r="4.5" />
+    <circle cx="924" cy="64" r="4.5" />
+  </g>
+</svg>
