@@ -11,17 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://jonhvito.com.br">
-    <img src="./assets/btn-portfolio.svg" alt="Abrir Portfólio de João Victor" height="34" />
-  </a>
-  &nbsp;
-  <a href="https://jonhvito.com.br/pt/projects">
-    <img src="./assets/btn-projects.svg" alt="Ver 18 Projetos no Portfólio" height="34" />
-  </a>
-  &nbsp;
-  <a href="https://www.linkedin.com/in/jonhvito/">
-    <img src="./assets/btn-linkedin.svg" alt="Perfil no LinkedIn de João Victor" height="34" />
-  </a>
+  <a href="https://jonhvito.com.br"><img src="./assets/btn-portfolio.svg" alt="Abrir Portfólio de João Victor" height="34" /></a> <a href="https://jonhvito.com.br/pt/projects"><img src="./assets/btn-projects.svg" alt="Ver 18 Projetos no Portfólio" height="34" /></a> <a href="https://www.linkedin.com/in/jonhvito/"><img src="./assets/btn-linkedin.svg" alt="Perfil no LinkedIn de João Victor" height="34" /></a>
 </p>
 
 ## Sobre
@@ -55,7 +45,7 @@ Combino desenvolvimento de software e Estatística para construir APIs, aplicaç
     <td valign="top" width="50%">
       <strong><a href="https://futscope.jonhvito.com.br/">FutScope</a></strong><br />
       Análise estatística de partidas de futebol com estimativas por modelo de Poisson, cache e fallback.<br /><br />
-      <code>Django</code> <code>Python</code> <code>React</code> <code>TypeScript</code> <code>Vite</code> <code>Tailwind CSS</code> <code>Docker</code><br /><br />
+      <code>Django</code> <code>Python</code> <code>React</code> <code>TypeScript</code> <code>Vite</code> <code>Docker</code><br /><br />
       <a href="https://futscope.jonhvito.com.br/">Aplicação</a> · <a href="https://jonhvito.com.br/pt/projects/futscope">Detalhes</a>
     </td>
   </tr>
@@ -68,7 +58,7 @@ Combino desenvolvimento de software e Estatística para construir APIs, aplicaç
     </td>
     <td valign="top" width="50%">
       <strong><a href="https://horizonte-financeiro-portfolio.vercel.app/app/">Horizonte Financeiro</a></strong><br />
-      Demonstração interativa de organização financeira pessoal (receitas, despesas, cartões e parcelamentos) em memória local.<br /><br />
+      Demonstração de finanças pessoais com receitas, despesas, cartões e parcelamentos em sessão local.<br /><br />
       <code>Next.js</code> <code>React</code> <code>TypeScript</code> <code>Tailwind CSS</code><br /><br />
       <a href="https://horizonte-financeiro-portfolio.vercel.app/app/">Aplicação</a> · <a href="https://jonhvito.com.br/pt/projects/horizonte-financeiro">Detalhes</a>
     </td>
