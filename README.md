@@ -1,80 +1,43 @@
 <p align="center">
-  <img src="./assets/banner.svg" alt="João Victor — Software, Dados e Estatística" width="100%" />
+  <img src="./assets/banner.svg" alt="João Victor: Software, Dados e Estatística" width="100%" />
 </p>
 
 # João Victor
 
-Desenvolvedor de software com foco em dados e análise. Graduando em Estatística na UFPB.
+Desenvolvedor de software focado em sistemas web, automação e análise de dados.
 
-[Portfólio](https://jonhvito.com.br) · [LinkedIn](https://www.linkedin.com/in/jonhvito/) · [GitHub](https://github.com/jonhvito)
+[Portfólio](https://jonhvito.com.br) · [Projetos](https://jonhvito.com.br/pt/projects) · [LinkedIn](https://www.linkedin.com/in/jonhvito/) · [GitHub](https://github.com/jonhvito)
 
 ## Sobre
 
-Combino desenvolvimento de software e Estatística para trabalhar com dados, regras de negócio e problemas operacionais. Meus projetos incluem aplicações web, ferramentas de análise e interfaces para estudar conceitos estatísticos.
+Combino desenvolvimento de software e Estatística para construir APIs, aplicações web, automações e rotinas de análise voltadas a dados operacionais e regras de negócio.
 
-Curso Bacharelado em Estatística na **UFPB** e concluí o Técnico em Informática na **UNICORP** em 2026. Tenho experiência com desenvolvimento, suporte técnico, infraestrutura e bancos de dados. Atualmente, atuo como estagiário de graduação em Estatística na área de dados, com consultas, automações, análises e acompanhamento de indicadores.
+Curso Bacharelado em Estatística na **UFPB** e graduação em Segurança da Informação na **UNICIVE**, além de ter concluído o Técnico em Informática na **UNICORP** em 2026. Atualmente, atuo como estagiário de graduação em Estatística na Gerência de Dados (**GEDAD**) do **TJPB**, desenvolvendo sistemas internos, consultas em SQL e Python, automações de relatórios e conferência de indicadores.
 
-Tenho interesse em otimização combinatória, pesquisa operacional e teoria dos grafos, além de engenharia de dados e desenvolvimento web.
+Também tenho interesse em otimização combinatória, pesquisa operacional, teoria dos grafos e engenharia de dados.
 
 ## Tecnologias
 
-<!-- Ícones Devicon fixados em v2.17.0. Os nomes permanecem legíveis sem as imagens. -->
-
-**Dados e análise** · Python, pandas e Streamlit
-
-<p>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/python/python-original.svg" width="30" height="30" alt="Python" />
-  &nbsp;
-  <img src="https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/pandas/pandas-original.svg" width="30" height="30" alt="pandas" />
-  &nbsp;
-  <img src="https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/streamlit/streamlit-original.svg" width="30" height="30" alt="Streamlit" />
-</p>
-
-**Interfaces web** · JavaScript, TypeScript, React e Tailwind CSS
-
-<p>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/javascript/javascript-original.svg" width="30" height="30" alt="JavaScript" />
-  &nbsp;
-  <img src="https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/typescript/typescript-original.svg" width="30" height="30" alt="TypeScript" />
-  &nbsp;
-  <img src="https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/react/react-original.svg" width="30" height="30" alt="React" />
-  &nbsp;
-  <img src="https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/tailwindcss/tailwindcss-original.svg" width="30" height="30" alt="Tailwind CSS" />
-</p>
-
-**Backend** · Django e Flask. **Estudos em dados e Estatística** · SQL e R.
+| Área | Tecnologias |
+| :--- | :--- |
+| **Backend e APIs** | Python, Django, Django REST Framework, Flask |
+| **Frontend e interfaces** | TypeScript, JavaScript, React, Next.js, Vite, Tailwind CSS, Zustand |
+| **Dados e Estatística** | SQL, PostgreSQL, SQLite, pandas, NumPy, Streamlit, R, openpyxl, ReportLab, Chart.js, Plotly, Altair, GeoPandas, PySAL |
+| **Qualidade e entrega** | Docker, Git, GitHub Actions, pytest, Vitest, PyInstaller |
 
 ## Projetos em destaque
 
-| Projeto | Implementação | Tecnologias principais | Links |
+| Projeto | Descrição | Tecnologias principais | Links |
 | :--- | :--- | :--- | :--- |
-| **Python, de cabeça** | Aplicação de estudo com 136 atividades, revisão espaçada e execução de Python no navegador. | JavaScript, HTML, CSS, Pyodide | [Código](https://github.com/jonhvito/pratica-python-basico) · [Aplicação](https://jonhvito.github.io/pratica-python-basico/) |
-| **ChurnLens** | Análise de clientes do conjunto público Olist com métricas RFM, segmentação por regras, dashboard e API REST. | Python, Flask, pandas, Chart.js | [Código](https://github.com/jonhvito/ChurnLens) |
-| **Horários UFPB** | Organização de disciplinas, identificação de conflitos e exportação da grade de horários. | React, TypeScript, Tailwind CSS, Zustand | [Código](https://github.com/jonhvito/horario) · [Aplicação](https://jonhvito2.github.io/horario_DEV/) |
-| **Dashboard de Usinas de Energia** | Exploração de dados ANEEL/SIGA com filtros, mapas e análise espacial por Moran e LISA. | Python, Streamlit, pandas, GeoPandas, PySAL | [Código](https://github.com/jonhvito/projeto_streamlit) · [Aplicação](https://jonhvito-projeto-streamlit-main-udv4s8.streamlit.app/) |
-| **Calculadora Binomial** | Cálculo de probabilidades binomiais, comparação com aproximações e visualização das distribuições. | React, TypeScript, Chart.js, Tailwind CSS | [Código](https://github.com/jonhvito/Binomial) · [Aplicação](https://jonhvito.github.io/Binomial/) |
+| **Horários UFPB** | Montagem e consulta de grades de horários da UFPB com detecção de conflitos em tempo real e exportação. | Django, React, TypeScript, Vite, Zustand, PostgreSQL | [Aplicação](https://horariosufpb.jonhvito.com.br/) · [Detalhes](https://jonhvito.com.br/pt/projects/horarios-ufpb) |
+| **FutScope** | Análise estatística de partidas de futebol com estimativas por modelo de Poisson, cache e fallback. | Django, Python, React, TypeScript, Vite, Tailwind CSS, Docker | [Aplicação](https://futscope.jonhvito.com.br/) · [Detalhes](https://jonhvito.com.br/pt/projects/futscope) |
+| **ChurnLens** | Estudo de segmentação RFM sobre a base pública da Olist por regras explícitas, com painel estático interativo e exportação em CSV. | Python, pandas, Chart.js, Tailwind CSS, pytest | [Código](https://github.com/jonhvito/ChurnLens) · [Aplicação](https://churnlens.jonhvito.com.br/) |
+| **Horizonte Financeiro** | Demonstração interativa de organização financeira pessoal (receitas, despesas, cartões e parcelamentos) em memória local. | Next.js, React, TypeScript, Tailwind CSS | [Aplicação](https://horizonte-financeiro-portfolio.vercel.app/app/) · [Detalhes](https://jonhvito.com.br/pt/projects/horizonte-financeiro) |
+| **Python, de cabeça** | Aplicação de estudo com 136 atividades práticas, revisão espaçada e execução de Python direto no navegador. | JavaScript, HTML, CSS, Pyodide | [Código](https://github.com/jonhvito/pratica-python-basico) · [Aplicação](https://jonhvito.github.io/pratica-python-basico/) |
+| **Dashboard de Usinas de Energia** | Exploração de dados ANEEL/SIGA com filtros dinâmicos, mapas Folium e análise espacial ESDA (Moran e LISA). | Python, Streamlit, pandas, GeoPandas, PySAL | [Código](https://github.com/jonhvito/projeto_streamlit) · [Aplicação](https://jonhvito-projeto-streamlit-main-udv4s8.streamlit.app/) |
+| **Calculadora Binomial** | Cálculo exato de probabilidades binomiais, validação de aproximações Poisson/Normal, gráficos Chart.js e fórmulas KaTeX. | React, TypeScript, Vite, Chart.js, KaTeX, Vitest | [Código](https://github.com/jonhvito/Binomial) · [Aplicação](https://jonhvito.github.io/Binomial/) |
 
-## Estatísticas do GitHub
-
-<!--
-  Tema dos cards (cores hexadecimais sem # nas URLs):
-  fundo: 0D1117 | destaque: 58C4DC | texto: E6EDF3
-  Stats/Top Languages: bg_color, title_color, text_color, icon_color.
-  Streak: background, ring, fire, currStreakLabel, sideLabels,
-  dates, currStreakNum e sideNums.
-  Para mudar a paleta, substitua esses três códigos nas URLs e no banner.
-  commits_year=2026 seleciona os commits desde janeiro de 2026.
--->
-
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=jonhvito&amp;show_icons=true&amp;hide_rank=true&amp;hide=stars&amp;commits_year=2026&amp;locale=pt-br&amp;bg_color=0D1117&amp;title_color=58C4DC&amp;text_color=E6EDF3&amp;icon_color=58C4DC&amp;hide_border=true" alt="Estatísticas públicas do GitHub de João Victor, com commits de 2026" width="49%" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=jonhvito&amp;layout=compact&amp;locale=pt-br&amp;bg_color=0D1117&amp;title_color=58C4DC&amp;text_color=E6EDF3&amp;hide_border=true" alt="Linguagens dos repositórios públicos de João Victor" width="40%" />
-</p>
-<p align="center">
-  <img src="https://streak-stats.demolab.com/?user=jonhvito&amp;hide_border=true&amp;locale=pt_BR&amp;background=0D1117&amp;ring=58C4DC&amp;fire=58C4DC&amp;currStreakLabel=58C4DC&amp;sideLabels=E6EDF3&amp;dates=E6EDF3&amp;currStreakNum=E6EDF3&amp;sideNums=E6EDF3" alt="Histórico de dias consecutivos com contribuições no GitHub" width="65%" />
-</p>
-
-<p><sub>As linguagens refletem o código dos repositórios públicos, não o nível de domínio de cada tecnologia.</sub></p>
+Veja também outros projetos (incluindo sistemas internos e automações com código privado, como SEEU, Relatorix, Evolve e Metas DataJud) em [jonhvito.com.br/pt/projects](https://jonhvito.com.br/pt/projects).
 
 ## Atividade
 
