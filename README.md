@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://jonhvito.com.br"><img src="./assets/btn-portfolio.svg" alt="Abrir Portfólio de João Victor" height="34" /></a> <a href="https://jonhvito.com.br/pt/projects"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-projects-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-projects-light.svg" /><img src="./assets/btn-projects-light.svg" alt="Ver 18 Projetos no Portfólio" height="34" /></picture></a> <a href="https://www.linkedin.com/in/jonhvito/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-linkedin-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-linkedin-light.svg" /><img src="./assets/btn-linkedin-light.svg" alt="Perfil no LinkedIn de João Victor" height="34" /></picture></a>
+  <a href="https://jonhvito.com.br"><img src="./assets/btn-portfolio.svg" alt="Abrir Portfólio de João Victor" height="34" /></a> <a href="https://jonhvito.com.br/pt/projects"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-projects-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-projects-light.svg" /><img src="./assets/btn-projects-light.svg" alt="Ver 19 Projetos no Portfólio" height="34" /></picture></a> <a href="https://www.linkedin.com/in/jonhvito/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-linkedin-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-linkedin-light.svg" /><img src="./assets/btn-linkedin-light.svg" alt="Perfil no LinkedIn de João Victor" height="34" /></picture></a>
 </p>
 
 ## Sobre
@@ -159,7 +159,7 @@ O código destes projetos é privado. As telas abaixo usam dados fictícios, cri
 </details>
 
 <p>
-  Veja também o projeto de estudo <a href="https://jonhvito.github.io/pratica-python-basico/"><strong>Python, de cabeça</strong></a> (<a href="https://github.com/jonhvito/pratica-python-basico">código</a>) e o catálogo completo com os 18 projetos em <a href="https://jonhvito.com.br/pt/projects">jonhvito.com.br/pt/projects</a>.
+  Veja também o projeto de estudo <a href="https://jonhvito.github.io/pratica-python-basico/"><strong>Python, de cabeça</strong></a> (<a href="https://github.com/jonhvito/pratica-python-basico">código</a> · <a href="https://jonhvito.com.br/pt/projects/python-de-cabeca">detalhes</a>) e o catálogo completo com os 19 projetos em <a href="https://jonhvito.com.br/pt/projects">jonhvito.com.br/pt/projects</a>.
 </p>
 
 ## Atividade

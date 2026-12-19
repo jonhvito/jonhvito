@@ -274,11 +274,15 @@ def parse_calendar(
             peak_count = cnt
 
     by_weekday_gh = [0] * 7
+    window_active_days = 0
     for days in weeks_window:
         for day in days:
+            count = int(day["contributionCount"])
+            if count > 0:
+                window_active_days += 1
             wd = int(day["weekday"])
             if 0 <= wd <= 6:
-                by_weekday_gh[wd] += int(day["contributionCount"])
+                by_weekday_gh[wd] += count
 
     weekday_totals = [by_weekday_gh[gh_idx] for gh_idx in WEEKDAYS_ORDER]
     weekday_sum = sum(weekday_totals)
@@ -290,6 +294,7 @@ def parse_calendar(
         "active_days": active_days_12m,
         "window_weeks": win_len,
         "window_total": window_total,
+        "window_active_days": window_active_days,
         "weekly": weekly,
         "counts": counts,
         "sma4": sma4,
@@ -511,7 +516,7 @@ def render_svg(stats: dict[str, Any], theme: str) -> str:
 
     kpis = [
         (24, "CONTRIBUIÇÕES (6M)", window_total_fmt, f" · {total_fmt} em 12m"),
-        (236, "MÉDIA SEMANAL (6M)", avg_fmt, f" · últ. 4 sem. {sma_last_fmt}"),
+        (236, "MÉDIA SEMANAL (6M)", avg_fmt, f"/sem · {stats['window_active_days']} dias"),
         (448, "SEMANA DE PICO (6M)", peak_fmt, f" · {peak_sub}"),
     ]
     kpi_nodes: list[str] = []
