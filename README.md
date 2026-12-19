@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://jonhvito.com.br"><img src="./assets/btn-portfolio.svg" alt="Abrir Portfólio de João Victor" height="34" /></a> <a href="https://jonhvito.com.br/pt/projects"><img src="./assets/btn-projects.svg" alt="Ver 18 Projetos no Portfólio" height="34" /></a> <a href="https://www.linkedin.com/in/jonhvito/"><img src="./assets/btn-linkedin.svg" alt="Perfil no LinkedIn de João Victor" height="34" /></a>
+  <a href="https://jonhvito.com.br"><img src="./assets/btn-portfolio.svg" alt="Abrir Portfólio de João Victor" height="34" /></a> <a href="https://jonhvito.com.br/pt/projects"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-projects-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-projects-light.svg" /><img src="./assets/btn-projects-light.svg" alt="Ver 18 Projetos no Portfólio" height="34" /></picture></a> <a href="https://www.linkedin.com/in/jonhvito/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-linkedin-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-linkedin-light.svg" /><img src="./assets/btn-linkedin-light.svg" alt="Perfil no LinkedIn de João Victor" height="34" /></picture></a>
 </p>
 
 ## Sobre
@@ -28,7 +28,7 @@ Combino desenvolvimento de software e Estatística para construir APIs, aplicaç
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg" />
-    <img src="./assets/stack-light.svg" alt="Tecnologias: Backend e APIs (Python, Django, Django REST Framework, Flask, SQL, PostgreSQL, SQLite); Frontend e interfaces (TypeScript, JavaScript, React, Next.js, Vite, Tailwind CSS, Zustand, Chart.js, KaTeX); Dados e Estatística (pandas, NumPy, Streamlit, R, openpyxl, ReportLab, Plotly, Altair, GeoPandas, PySAL, Matplotlib); Qualidade e entrega (Docker, Git, GitHub Actions, pytest, Vitest, PyInstaller)" width="100%" />
+    <img src="./assets/stack-light.svg" alt="Tecnologias: Backend e APIs (Python, Django, Django REST Framework, Flask, SQL, PostgreSQL, SQLite); Frontend e interfaces (TypeScript, JavaScript, React, Next.js, Vite, Tailwind CSS, Zustand, Chart.js, PySide6, Textual); Dados e Estatística (pandas, NumPy, Streamlit, R, openpyxl, ReportLab, Plotly, Altair, GeoPandas, PySAL, Matplotlib); Qualidade e entrega (Docker, Git, GitHub Actions, pytest, Vitest, PyInstaller)" width="100%" />
   </picture>
 </p>
 
@@ -40,7 +40,7 @@ Combino desenvolvimento de software e Estatística para construir APIs, aplicaç
       <strong><a href="https://horariosufpb.jonhvito.com.br/">Horários UFPB</a></strong><br />
       Montagem e consulta de grades de horários da UFPB com detecção de conflitos em tempo real e exportação.<br /><br />
       <code>Django</code> <code>React</code> <code>TypeScript</code> <code>Vite</code> <code>Zustand</code> <code>PostgreSQL</code><br /><br />
-      <a href="https://horariosufpb.jonhvito.com.br/">Aplicação</a> · <a href="https://jonhvito.com.br/pt/projects/horarios-ufpb">Detalhes</a>
+      <a href="https://horariosufpb.jonhvito.com.br/">Aplicação</a> · <a href="https://github.com/jonhvito/horario">Código</a> · <a href="https://jonhvito.com.br/pt/projects/horarios-ufpb">Detalhes</a>
     </td>
     <td valign="top" width="50%">
       <strong><a href="https://futscope.jonhvito.com.br/">FutScope</a></strong><br />
@@ -53,13 +53,13 @@ Combino desenvolvimento de software e Estatística para construir APIs, aplicaç
     <td valign="top" width="50%">
       <strong><a href="https://churnlens.jonhvito.com.br/">ChurnLens</a></strong><br />
       Estudo de segmentação RFM sobre a base pública da Olist por regras explícitas, com painel estático interativo e CSV.<br /><br />
-      <code>Python</code> <code>pandas</code> <code>Chart.js</code> <code>Tailwind CSS</code> <code>pytest</code><br /><br />
+      <code>Python</code> <code>pandas</code> <code>Chart.js</code> <code>Tailwind&nbsp;CSS</code> <code>pytest</code><br /><br />
       <a href="https://churnlens.jonhvito.com.br/">Aplicação</a> · <a href="https://github.com/jonhvito/ChurnLens">Código</a>
     </td>
     <td valign="top" width="50%">
       <strong><a href="https://horizonte-financeiro-portfolio.vercel.app/app/">Horizonte Financeiro</a></strong><br />
       Demonstração de finanças pessoais com receitas, despesas, cartões e parcelamentos em sessão local.<br /><br />
-      <code>Next.js</code> <code>React</code> <code>TypeScript</code> <code>Tailwind CSS</code><br /><br />
+      <code>Next.js</code> <code>React</code> <code>TypeScript</code> <code>Tailwind&nbsp;CSS</code><br /><br />
       <a href="https://horizonte-financeiro-portfolio.vercel.app/app/">Aplicação</a> · <a href="https://jonhvito.com.br/pt/projects/horizonte-financeiro">Detalhes</a>
     </td>
   </tr>
@@ -109,38 +109,6 @@ O código destes projetos é privado. As telas abaixo usam dados fictícios, cri
       <a href="https://jonhvito.com.br/pt/projects/evolve">Ver detalhes</a>
     </td>
     <td valign="top" width="50%">
-      <a href="https://jonhvito.com.br/pt/projects/relatorix"><img src="./assets/projetos/relatorix.png" alt="Tela do Relatorix com dados fictícios" width="100%" /></a><br />
-      <strong><a href="https://jonhvito.com.br/pt/projects/relatorix">Relatorix</a></strong><br />
-      App desktop que padroniza nomes de unidades em planilhas e gera relatórios em lote em PDF e XLSX.<br /><br />
-      <code>Python</code> <code>Tkinter</code> <code>pandas</code> <code>ReportLab</code><br /><br />
-      <a href="https://jonhvito.com.br/pt/projects/relatorix">Ver detalhes</a>
-    </td>
-  </tr>
-  <tr>
-    <td valign="top" width="50%">
-      <a href="https://jonhvito.com.br/pt/projects/sistema-acolhimento"><img src="./assets/projetos/acolhimento.png" alt="Tela do Sistema de Acolhimento com dados fictícios" width="100%" /></a><br />
-      <strong><a href="https://jonhvito.com.br/pt/projects/sistema-acolhimento">Sistema de Acolhimento</a></strong><br />
-      Cadastro e acompanhamento de serviços de acolhimento, com capacidade, convênios e relatórios.<br /><br />
-      <code>Django</code> <code>React</code> <code>PostgreSQL</code> <code>Docker</code><br /><br />
-      <a href="https://jonhvito.com.br/pt/projects/sistema-acolhimento">Ver detalhes</a>
-    </td>
-    <td valign="top" width="50%">
-      <a href="https://jonhvito.com.br/pt/projects/gestao-terceirizados"><img src="./assets/projetos/terceirizados.png" alt="Tela do Gestão de Empresas Terceirizadas com dados fictícios" width="100%" /></a><br />
-      <strong><a href="https://jonhvito.com.br/pt/projects/gestao-terceirizados">Gestão de Empresas Terceirizadas</a></strong><br />
-      Empresas contratadas, vínculos de colaboradores, painel estatístico e importação validada de planilhas.<br /><br />
-      <code>Django</code> <code>React</code> <code>PostgreSQL</code> <code>openpyxl</code><br /><br />
-      <a href="https://jonhvito.com.br/pt/projects/gestao-terceirizados">Ver detalhes</a>
-    </td>
-  </tr>
-  <tr>
-    <td valign="top" width="50%">
-      <a href="https://jonhvito.com.br/pt/projects/interliga"><img src="./assets/projetos/interliga.png" alt="Tela do Interliga com dados fictícios" width="100%" /></a><br />
-      <strong><a href="https://jonhvito.com.br/pt/projects/interliga">Interliga</a></strong><br />
-      Fluxo de demandas entre setores, com etapas, anexos, histórico e permissões por perfil.<br /><br />
-      <code>Django</code> <code>React</code> <code>PostgreSQL</code> <code>Docker</code><br /><br />
-      <a href="https://jonhvito.com.br/pt/projects/interliga">Ver detalhes</a>
-    </td>
-    <td valign="top" width="50%">
       <a href="https://jonhvito.com.br/pt/projects/palpiteiro"><img src="./assets/projetos/palpiteiro.png" alt="Tela do Palpiteiro com dados fictícios" width="100%" /></a><br />
       <strong><a href="https://jonhvito.com.br/pt/projects/palpiteiro">Palpiteiro</a></strong><br />
       Assistente de terminal que planeja tarefas e as distribui entre diferentes CLIs de programação.<br /><br />
@@ -149,6 +117,46 @@ O código destes projetos é privado. As telas abaixo usam dados fictícios, cri
     </td>
   </tr>
 </table>
+
+<details>
+  <summary><strong>Ver mais 4 sistemas internos</strong> (Relatorix, Sistema de Acolhimento, Gestão de Terceirizados e Interliga)</summary>
+
+<table width="100%">
+  <tr>
+    <td valign="top" width="50%">
+      <a href="https://jonhvito.com.br/pt/projects/relatorix"><img src="./assets/projetos/relatorix.png" alt="Tela do Relatorix com dados fictícios" width="100%" /></a><br />
+      <strong><a href="https://jonhvito.com.br/pt/projects/relatorix">Relatorix</a></strong><br />
+      App desktop que padroniza nomes de unidades em planilhas e gera relatórios em lote em PDF e XLSX.<br /><br />
+      <code>Python</code> <code>Tkinter</code> <code>pandas</code> <code>ReportLab</code><br /><br />
+      <a href="https://jonhvito.com.br/pt/projects/relatorix">Ver detalhes</a>
+    </td>
+    <td valign="top" width="50%">
+      <a href="https://jonhvito.com.br/pt/projects/sistema-acolhimento"><img src="./assets/projetos/acolhimento.png" alt="Tela do Sistema de Acolhimento com dados fictícios" width="100%" /></a><br />
+      <strong><a href="https://jonhvito.com.br/pt/projects/sistema-acolhimento">Sistema de Acolhimento</a></strong><br />
+      Cadastro e acompanhamento de serviços de acolhimento, com capacidade, convênios e relatórios.<br /><br />
+      <code>Django</code> <code>React</code> <code>PostgreSQL</code> <code>Docker</code><br /><br />
+      <a href="https://jonhvito.com.br/pt/projects/sistema-acolhimento">Ver detalhes</a>
+    </td>
+  </tr>
+  <tr>
+    <td valign="top" width="50%">
+      <a href="https://jonhvito.com.br/pt/projects/gestao-terceirizados"><img src="./assets/projetos/terceirizados.png" alt="Tela do Gestão de Empresas Terceirizadas com dados fictícios" width="100%" /></a><br />
+      <strong><a href="https://jonhvito.com.br/pt/projects/gestao-terceirizados">Gestão de Empresas Terceirizadas</a></strong><br />
+      Empresas contratadas, vínculos de colaboradores, painel estatístico e importação validada de planilhas.<br /><br />
+      <code>Django</code> <code>React</code> <code>PostgreSQL</code> <code>openpyxl</code><br /><br />
+      <a href="https://jonhvito.com.br/pt/projects/gestao-terceirizados">Ver detalhes</a>
+    </td>
+    <td valign="top" width="50%">
+      <a href="https://jonhvito.com.br/pt/projects/interliga"><img src="./assets/projetos/interliga.png" alt="Tela do Interliga com dados fictícios" width="100%" /></a><br />
+      <strong><a href="https://jonhvito.com.br/pt/projects/interliga">Interliga</a></strong><br />
+      Fluxo de demandas entre setores, com etapas, anexos, histórico e permissões por perfil.<br /><br />
+      <code>Django</code> <code>React</code> <code>PostgreSQL</code> <code>Docker</code><br /><br />
+      <a href="https://jonhvito.com.br/pt/projects/interliga">Ver detalhes</a>
+    </td>
+  </tr>
+</table>
+
+</details>
 
 <p>
   Veja também o projeto de estudo <a href="https://jonhvito.github.io/pratica-python-basico/"><strong>Python, de cabeça</strong></a> (<a href="https://github.com/jonhvito/pratica-python-basico">código</a>) e o catálogo completo com os 18 projetos em <a href="https://jonhvito.com.br/pt/projects">jonhvito.com.br/pt/projects</a>.
@@ -165,5 +173,5 @@ O código destes projetos é privado. As telas abaixo usam dados fictícios, cri
 ---
 
 <p align="center">
-  <sub>João Victor · João Pessoa, Paraíba, Brasil · <a href="https://jonhvito.com.br">Portfólio</a> · <a href="https://www.linkedin.com/in/jonhvito/">LinkedIn</a> · <a href="https://github.com/jonhvito">GitHub</a></sub>
+  <sub>João Victor · João Pessoa, Paraíba, Brasil · <a href="https://jonhvito.com.br">Portfólio</a> · <a href="https://www.linkedin.com/in/jonhvito/">LinkedIn</a> · <a href="https://github.com/jonhvito?tab=repositories">Repositórios</a></sub>
 </p>
