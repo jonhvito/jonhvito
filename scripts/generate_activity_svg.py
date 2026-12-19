@@ -52,8 +52,11 @@ PALETTES: dict[str, dict[str, str]] = {
         "emerald": "#34D399",
         "area_opacity": "0.20",
         "bar_opacity": "0.25",
+        "bar_crest": "0.72",
         "peak_bar_opacity": "0.46",
+        "peak_bar_crest": "0.92",
         "day_opacity": "0.38",
+        "day_crest": "0.74",
         "top_day_opacity": "0.90",
     },
     "light": {
@@ -69,8 +72,11 @@ PALETTES: dict[str, dict[str, str]] = {
         "emerald": "#059669",
         "area_opacity": "0.14",
         "bar_opacity": "0.20",
+        "bar_crest": "0.58",
         "peak_bar_opacity": "0.40",
+        "peak_bar_crest": "0.80",
         "day_opacity": "0.32",
+        "day_crest": "0.62",
         "top_day_opacity": "0.88",
     },
 }
@@ -332,8 +338,9 @@ def render_svg(stats: dict[str, Any], theme: str) -> str:
         else ""
     )
 
-    pulse_seg = max(36.0, safe_path_len * 0.14)
-    pulse_gap = safe_path_len + 120.0
+    core_seg = max(34.0, min(64.0, safe_path_len * 0.11))
+    glow_seg = core_seg * 1.45
+    trail_gap = safe_path_len + 160.0
 
     grid_lines: list[str] = []
     for tick_val in (0, y_mid, y_max):
@@ -355,14 +362,14 @@ def render_svg(stats: dict[str, Any], theme: str) -> str:
             continue
         bh = max(2.0, (cnt / y_max) * plot_h)
         bx = centers_x[i] - bar_w / 2.0
-        delay_ms = 60 + int((i / max(1, n_weeks - 1)) * 420)
+        offset_s = (i / max(1, n_weeks - 1)) * 4.592
         is_peak = i == peak_idx and peak_count > 0
-        b_op = pal["peak_bar_opacity"] if is_peak else pal["bar_opacity"]
+        bar_cls = "wbar-peak" if is_peak else "wbar"
         bar_nodes.append(
             f'<g transform="translate({bx:.2f}, {plot_y1:.2f})">'
             f'<rect x="0" y="{-bh:.2f}" width="{bar_w:.2f}" height="{bh:.2f}" rx="2" '
-            f'fill="{pal["cyan"]}" opacity="{b_op}" class="wbar" '
-            f'style="animation-delay:{delay_ms}ms" />'
+            f'fill="{pal["cyan"]}" class="{bar_cls}" '
+            f'style="animation-delay:{offset_s:.3f}s" />'
             f"</g>"
         )
 
@@ -395,18 +402,32 @@ def render_svg(stats: dict[str, Any], theme: str) -> str:
             anchor = "start"
         lbl_y = clamp(y_peak + 4.0, plot_y0 + 10.0, plot_y1 - 8.0)
         peak_markup = (
-            f'<g class="area-fade">'
-            f'<circle cx="{cx_peak:.2f}" cy="{y_peak:.2f}" r="3.2" fill="{pal["cyan"]}" stroke="{pal["card_bg"]}" stroke-width="1.5" />'
+            f'<g transform="translate({cx_peak:.2f}, {y_peak:.2f})">'
+            f'<circle cx="0" cy="0" r="6.5" fill="{pal["cyan"]}" class="peak-halo" />'
+            f'<circle cx="0" cy="0" r="3.2" fill="{pal["cyan"]}" stroke="{pal["card_bg"]}" stroke-width="1.5" />'
+            f"</g>"
             f'<text x="{lbl_x:.1f}" y="{lbl_y:.1f}" text-anchor="{anchor}" '
             f'font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" '
             f'font-size="10" fill="{pal["text_muted"]}">pico {peak_fmt}</text>'
+        )
+
+    tracer_markup = ""
+    if n_weeks >= 2 and path_len > 0.0:
+        tracer_markup = (
+            f'<g class="tracer" opacity="0">'
+            f'<circle cx="0" cy="0" r="8.5" fill="{pal["cyan"]}" opacity="0.30" />'
+            f'<circle cx="0" cy="0" r="3.6" fill="{pal["pulse"]}" stroke="{pal["cyan"]}" stroke-width="1.2" />'
+            f'<animateMotion path="{line_d}" dur="5.6s" begin="0s" repeatCount="indefinite" '
+            f'calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.82;1" />'
+            f'<animate attributeName="opacity" values="0;1;1;0;0" '
+            f'keyTimes="0;0.06;0.80;0.90;1" dur="5.6s" begin="0s" repeatCount="indefinite" />'
             f"</g>"
         )
 
     cx_last, y_sma_last = sma_points[-1]
     endpoint_markup = (
         f'<g transform="translate({cx_last:.2f}, {y_sma_last:.2f})">'
-        f'<circle cx="0" cy="0" r="8" fill="{pal["cyan"]}" opacity="0.24" class="node-halo" />'
+        f'<circle cx="0" cy="0" r="8" fill="{pal["cyan"]}" class="node-halo" />'
         f'<circle cx="0" cy="0" r="4" fill="{pal["card_bg"]}" stroke="{pal["cyan"]}" stroke-width="2.2" />'
         f"</g>"
     )
@@ -417,17 +438,17 @@ def render_svg(stats: dict[str, Any], theme: str) -> str:
         row_y = 98 + k * 21
         is_top = weekday_sum > 0 and k == top_day_idx
         fill_col = pal["emerald"] if is_top else pal["cyan"]
-        fill_op = pal["top_day_opacity"] if is_top else pal["day_opacity"]
+        day_cls = "dbar-top" if is_top else "dbar"
         lbl_col = pal["text_primary"] if is_top else pal["text_muted"]
-        delay_ms = 180 + k * 65
+        delay_s = k * 0.28
         fill_markup = ""
         if wd_val > 0 and max_wd > 0:
             fw = max(4.0, (wd_val / max_wd) * 114.0)
             fill_markup = (
                 f'<g transform="translate(712, {row_y})">'
                 f'<rect x="0" y="0" width="{fw:.2f}" height="10" rx="5" '
-                f'fill="{fill_col}" opacity="{fill_op}" class="dbar" '
-                f'style="animation-delay:{delay_ms}ms" />'
+                f'fill="{fill_col}" class="{day_cls}" '
+                f'style="animation-delay:{delay_s:.2f}s" />'
                 f"</g>"
             )
         day_rows.append(
@@ -481,72 +502,97 @@ def render_svg(stats: dict[str, Any], theme: str) -> str:
     <style><![CDATA[
       .wbar {{
         transform-origin: 0 0;
-        transform: scaleY(0);
-        animation: growY 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        opacity: {pal["bar_opacity"]};
+        animation: barWave 5.6s ease-in-out infinite;
+      }}
+      .wbar-peak {{
+        transform-origin: 0 0;
+        opacity: {pal["peak_bar_opacity"]};
+        animation: barPeakWave 5.6s ease-in-out infinite;
       }}
       .dbar {{
         transform-origin: 0 0;
-        transform: scaleX(0);
-        animation: growX 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        opacity: {pal["day_opacity"]};
+        animation: dayWave 4.8s ease-in-out infinite;
       }}
-      .area-fade {{
+      .dbar-top {{
+        transform-origin: 0 0;
+        opacity: {pal["top_day_opacity"]};
+        animation: dayTopWave 4.8s ease-in-out infinite;
+      }}
+      .trend-glow {{
+        stroke-dasharray: {glow_seg:.1f} {trail_gap:.1f};
+        stroke-dashoffset: {glow_seg:.1f};
         opacity: 0;
-        animation: fadeIn 1.1s ease 0.35s forwards;
-      }}
-      .trend-line {{
-        stroke-dasharray: {safe_path_len:.1f};
-        stroke-dashoffset: {safe_path_len:.1f};
-        animation: drawLine 1.5s cubic-bezier(0.25, 1, 0.5, 1) 0.15s forwards;
+        animation: travelGlow 5.6s linear infinite;
       }}
       .trend-pulse {{
-        stroke-dasharray: {pulse_seg:.1f} {pulse_gap:.1f};
-        stroke-dashoffset: {pulse_seg:.1f};
+        stroke-dasharray: {core_seg:.1f} {trail_gap:.1f};
+        stroke-dashoffset: {core_seg:.1f};
         opacity: 0;
-        animation: travelPulse 6s ease-in-out 1.8s infinite;
+        animation: travelPulse 5.6s linear infinite;
       }}
       .live-halo {{
         transform-origin: 0 0;
-        animation: pulseHalo 2.8s ease-out infinite;
+        animation: pulseHalo 2.4s ease-out infinite;
       }}
       .node-halo {{
         transform-origin: 0 0;
-        animation: pulseHalo 2.8s ease-out 1.5s infinite;
+        animation: pulseHalo 2.4s ease-out 1.2s infinite;
       }}
-      @keyframes growY {{
-        from {{ transform: scaleY(0); }}
-        to {{ transform: scaleY(1); }}
+      .peak-halo {{
+        transform-origin: 0 0;
+        animation: pulsePeak 3.4s ease-out infinite;
       }}
-      @keyframes growX {{
-        from {{ transform: scaleX(0); }}
-        to {{ transform: scaleX(1); }}
+      @keyframes barWave {{
+        0%, 22%, 100% {{ opacity: {pal["bar_opacity"]}; transform: scaleY(1); }}
+        5% {{ opacity: {pal["bar_crest"]}; transform: scaleY(1.06); }}
       }}
-      @keyframes drawLine {{
-        to {{ stroke-dashoffset: 0; }}
+      @keyframes barPeakWave {{
+        0%, 22%, 100% {{ opacity: {pal["peak_bar_opacity"]}; transform: scaleY(1); }}
+        5% {{ opacity: {pal["peak_bar_crest"]}; transform: scaleY(1.05); }}
       }}
-      @keyframes fadeIn {{
-        from {{ opacity: 0; }}
-        to {{ opacity: 1; }}
+      @keyframes dayWave {{
+        0%, 34%, 100% {{ opacity: {pal["day_opacity"]}; }}
+        14% {{ opacity: {pal["day_crest"]}; }}
+      }}
+      @keyframes dayTopWave {{
+        0%, 34%, 100% {{ opacity: {pal["top_day_opacity"]}; transform: scaleX(1); }}
+        14% {{ opacity: 1; transform: scaleX(1.02); }}
+      }}
+      @keyframes travelGlow {{
+        0% {{ stroke-dashoffset: {glow_seg:.1f}; opacity: 0; }}
+        8% {{ opacity: 0.34; }}
+        78% {{ opacity: 0.34; }}
+        82% {{ stroke-dashoffset: {glow_seg - safe_path_len:.1f}; opacity: 0.20; }}
+        90%, 100% {{ stroke-dashoffset: {-safe_path_len:.1f}; opacity: 0; }}
       }}
       @keyframes travelPulse {{
-        0% {{ stroke-dashoffset: {pulse_seg:.1f}; opacity: 0; }}
-        12% {{ opacity: 0.85; }}
-        82% {{ opacity: 0.85; }}
-        100% {{ stroke-dashoffset: {-safe_path_len:.1f}; opacity: 0; }}
+        0% {{ stroke-dashoffset: {core_seg:.1f}; opacity: 0; }}
+        8% {{ opacity: 0.95; }}
+        78% {{ opacity: 0.95; }}
+        82% {{ stroke-dashoffset: {core_seg - safe_path_len:.1f}; opacity: 0.55; }}
+        90%, 100% {{ stroke-dashoffset: {-safe_path_len:.1f}; opacity: 0; }}
       }}
       @keyframes pulseHalo {{
-        0% {{ transform: scale(0.75); opacity: 0.42; }}
-        70% {{ transform: scale(1.65); opacity: 0; }}
-        100% {{ transform: scale(1.65); opacity: 0; }}
+        0% {{ transform: scale(0.8); opacity: 0.65; }}
+        75%, 100% {{ transform: scale(2.15); opacity: 0; }}
+      }}
+      @keyframes pulsePeak {{
+        0% {{ transform: scale(0.85); opacity: 0.45; }}
+        75%, 100% {{ transform: scale(1.9); opacity: 0; }}
       }}
       @media (prefers-reduced-motion: reduce) {{
-        .wbar, .dbar, .area-fade, .trend-line, .trend-pulse, .live-halo, .node-halo {{
+        .wbar, .wbar-peak, .dbar, .dbar-top, .trend-glow, .trend-pulse, .live-halo, .node-halo, .peak-halo {{
           animation: none !important;
           transform: none !important;
         }}
-        .area-fade {{ opacity: 1 !important; }}
-        .trend-line {{ stroke-dashoffset: 0 !important; }}
-        .trend-pulse {{ opacity: 0 !important; }}
-        .live-halo, .node-halo {{ opacity: 0.22 !important; }}
+        .wbar {{ opacity: {pal["bar_opacity"]} !important; }}
+        .wbar-peak {{ opacity: {pal["peak_bar_opacity"]} !important; }}
+        .dbar {{ opacity: {pal["day_opacity"]} !important; }}
+        .dbar-top {{ opacity: {pal["top_day_opacity"]} !important; }}
+        .trend-glow, .trend-pulse, .tracer {{ display: none !important; }}
+        .live-halo, .node-halo, .peak-halo {{ opacity: 0.22 !important; }}
       }}
     ]]></style>
   </defs>
@@ -555,7 +601,7 @@ def render_svg(stats: dict[str, Any], theme: str) -> str:
 
   <!-- Header -->
   <g transform="translate(30, 32)">
-    <circle cx="0" cy="0" r="6.5" fill="{pal["cyan"]}" opacity="0.28" class="live-halo" />
+    <circle cx="0" cy="0" r="6.5" fill="{pal["cyan"]}" class="live-halo" />
     <circle cx="0" cy="0" r="3.5" fill="{pal["cyan"]}" />
   </g>
   <text x="44" y="36.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600" fill="{pal["text_primary"]}">Ritmo de contribuições · últimos 12 meses</text>
@@ -572,11 +618,13 @@ def render_svg(stats: dict[str, Any], theme: str) -> str:
   <rect x="24.5" y="112.5" width="623" height="155" rx="12" fill="{pal["card_bg"]}" stroke="{pal["border"]}" />
   {"".join(grid_lines)}
   {"".join(bar_nodes)}
-  <path d="{area_d}" fill="url(#{grad_id})" class="area-fade" />
-  <path d="{line_d}" fill="none" stroke="{pal["cyan"]}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="trend-line" />
-  <path d="{line_d}" fill="none" stroke="{pal["pulse"]}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" class="trend-pulse" />
+  <path d="{area_d}" fill="url(#{grad_id})" />
+  <path d="{line_d}" fill="none" stroke="{pal["cyan"]}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="{line_d}" fill="none" stroke="{pal["cyan"]}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" class="trend-glow" />
+  <path d="{line_d}" fill="none" stroke="{pal["pulse"]}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" class="trend-pulse" />
   {peak_markup}
   {endpoint_markup}
+  {tracer_markup}
   {"".join(month_labels)}
 
   <!-- Weekday distribution card -->

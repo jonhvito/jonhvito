@@ -136,7 +136,13 @@ class TestGenerateActivitySvg(unittest.TestCase):
             self.assertEqual(root.attrib["height"], "288")
             self.assertEqual(root.attrib["viewBox"], "0 0 900 288")
             self.assertIn("@keyframes", svg)
+            for kf in ("barWave", "dayWave", "travelPulse", "travelGlow", "pulseHalo"):
+                self.assertIn(f"@keyframes {kf}", svg)
+            self.assertIn("<animateMotion", svg)
+            self.assertIn('repeatCount="indefinite"', svg)
+            self.assertIn('keyPoints="0;1;1"', svg)
             self.assertIn("prefers-reduced-motion: reduce", svg)
+            self.assertIn(".trend-glow, .trend-pulse, .tracer { display: none !important; }", svg)
             self.assertIn("549", svg)
             self.assertIn("13 dias", svg)
             self.assertIn("119", svg)
