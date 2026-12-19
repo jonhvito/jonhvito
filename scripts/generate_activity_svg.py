@@ -499,7 +499,7 @@ def render_svg(stats: dict[str, Any], theme: str) -> str:
       <stop offset="0%" stop-color="{pal["cyan"]}" stop-opacity="{pal["area_opacity"]}" />
       <stop offset="100%" stop-color="{pal["cyan"]}" stop-opacity="0" />
     </linearGradient>
-    <style><![CDATA[
+    <style>
       .wbar {{
         transform-origin: 0 0;
         opacity: {pal["bar_opacity"]};
@@ -582,19 +582,7 @@ def render_svg(stats: dict[str, Any], theme: str) -> str:
         0% {{ transform: scale(0.85); opacity: 0.45; }}
         75%, 100% {{ transform: scale(1.9); opacity: 0; }}
       }}
-      @media (prefers-reduced-motion: reduce) {{
-        .wbar, .wbar-peak, .dbar, .dbar-top, .trend-glow, .trend-pulse, .live-halo, .node-halo, .peak-halo {{
-          animation: none !important;
-          transform: none !important;
-        }}
-        .wbar {{ opacity: {pal["bar_opacity"]} !important; }}
-        .wbar-peak {{ opacity: {pal["peak_bar_opacity"]} !important; }}
-        .dbar {{ opacity: {pal["day_opacity"]} !important; }}
-        .dbar-top {{ opacity: {pal["top_day_opacity"]} !important; }}
-        .trend-glow, .trend-pulse, .tracer {{ display: none !important; }}
-        .live-halo, .node-halo, .peak-halo {{ opacity: 0.22 !important; }}
-      }}
-    ]]></style>
+    </style>
   </defs>
 
   <rect x="1" y="1" width="898" height="286" rx="16" fill="{pal["bg"]}" stroke="{pal["border"]}" />
