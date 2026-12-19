@@ -33,6 +33,8 @@ query($login: String!) {
 }
 """
 
+DEFAULT_WINDOW_WEEKS = 26
+
 MONTHS_PT = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"]
 WEEKDAYS_ORDER = [1, 2, 3, 4, 5, 6, 0]  # Seg..Dom a partir do indice 0=Dom do GitHub
 WEEKDAYS_SHORT_PT = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"]
@@ -221,15 +223,18 @@ def fetch_contributions_graphql(username: str, token: str) -> dict[str, Any]:
     return data
 
 
-def parse_calendar(payload: dict[str, Any]) -> dict[str, Any]:
+def parse_calendar(
+    payload: dict[str, Any],
+    window_weeks: int = DEFAULT_WINDOW_WEEKS,
+) -> dict[str, Any]:
     cal = payload["data"]["user"]["contributionsCollection"]["contributionCalendar"]
     weeks_raw = cal["weeks"]
     if not weeks_raw:
         raise ValueError("Calendario de contribuicoes vazio.")
 
-    weekly: list[tuple[str, int]] = []
-    by_weekday_gh = [0] * 7
-    active_days = 0
+    weeks_nonempty: list[list[dict[str, Any]]] = []
+    all_weekly: list[tuple[str, int]] = []
+    active_days_12m = 0
 
     for week in weeks_raw:
         days = week.get("contributionDays") or []
@@ -238,19 +243,27 @@ def parse_calendar(payload: dict[str, Any]) -> dict[str, Any]:
         week_sum = 0
         for day in days:
             count = int(day["contributionCount"])
-            wd = int(day["weekday"])
             week_sum += count
-            if 0 <= wd <= 6:
-                by_weekday_gh[wd] += count
             if count > 0:
-                active_days += 1
-        weekly.append((days[0]["date"], week_sum))
+                active_days_12m += 1
+        weeks_nonempty.append(days)
+        all_weekly.append((days[0]["date"], week_sum))
 
-    counts = [c for _, c in weekly]
-    total = int(cal.get("totalContributions", sum(counts)))
-    num_weeks = len(weekly)
-    weekly_avg = total / num_weeks if num_weeks else 0.0
-    sma4 = compute_sma(counts, window=4)
+    if not weeks_nonempty:
+        raise ValueError("Calendario de contribuicoes vazio.")
+
+    all_counts = [c for _, c in all_weekly]
+    total_12m = int(cal.get("totalContributions", sum(all_counts)))
+    sma4_all = compute_sma(all_counts, window=4)
+
+    weeks_window = weeks_nonempty[-window_weeks:] if window_weeks > 0 else weeks_nonempty
+    win_len = len(weeks_window)
+    weekly = all_weekly[-win_len:]
+    counts = all_counts[-win_len:]
+    sma4 = sma4_all[-win_len:]
+
+    window_total = sum(counts)
+    weekly_avg = window_total / win_len if win_len else 0.0
 
     peak_idx = 0
     peak_date, peak_count = weekly[0]
@@ -260,14 +273,23 @@ def parse_calendar(payload: dict[str, Any]) -> dict[str, Any]:
             peak_date = d_str
             peak_count = cnt
 
+    by_weekday_gh = [0] * 7
+    for days in weeks_window:
+        for day in days:
+            wd = int(day["weekday"])
+            if 0 <= wd <= 6:
+                by_weekday_gh[wd] += int(day["contributionCount"])
+
     weekday_totals = [by_weekday_gh[gh_idx] for gh_idx in WEEKDAYS_ORDER]
     weekday_sum = sum(weekday_totals)
     top_day_idx = max(range(7), key=lambda k: weekday_totals[k])
     top_day_pct = round((weekday_totals[top_day_idx] / weekday_sum) * 100) if weekday_sum > 0 else 0
 
     return {
-        "total": total,
-        "active_days": active_days,
+        "total": total_12m,
+        "active_days": active_days_12m,
+        "window_weeks": win_len,
+        "window_total": window_total,
         "weekly": weekly,
         "counts": counts,
         "sma4": sma4,
@@ -323,7 +345,8 @@ def render_svg(stats: dict[str, Any], theme: str) -> str:
     y_mid = y_max // 2
 
     step_x = plot_w / max(1, n_weeks)
-    bar_w = max(3.0, min(8.0, step_x * 0.68))
+    bar_w = max(3.0, min(13.0, step_x * 0.56))
+    bar_rx = "3" if bar_w >= 9.0 else "2"
 
     def y_of(val: float) -> float:
         return plot_y1 - (clamp(val, 0.0, float(y_max)) / y_max) * plot_h
@@ -380,7 +403,7 @@ def render_svg(stats: dict[str, Any], theme: str) -> str:
         bar_cls = "wbar-peak" if is_peak else "wbar"
         bar_nodes.append(
             f'<g transform="translate({bx:.2f}, {plot_y1:.2f})">'
-            f'<rect x="0" y="{-bh:.2f}" width="{bar_w:.2f}" height="{bh:.2f}" rx="2" '
+            f'<rect x="0" y="{-bh:.2f}" width="{bar_w:.2f}" height="{bh:.2f}" rx="{bar_rx}" '
             f'fill="{pal["cyan"]}" class="{bar_cls}" '
             f'style="animation-delay:{offset_s:.3f}s" />'
             f"</g>"
@@ -482,13 +505,13 @@ def render_svg(stats: dict[str, Any], theme: str) -> str:
     )
     desc_text = escape(
         f"Total de {total_fmt} contribuições em {active_days} dias ativos nos últimos 12 meses. "
-        f"Média semanal de {avg_fmt}, pico semanal de {peak_fmt}. {wd_footer}."
+        f"Nos últimos 6 meses: média semanal de {avg_fmt}, pico semanal de {peak_fmt}. {wd_footer}."
     )
 
     kpis = [
         (24, "CONTRIBUIÇÕES (12M)", total_fmt, f" · {active_days} dias"),
-        (236, "MÉDIA SEMANAL", avg_fmt, f" · últ. 4 sem. {sma_last_fmt}"),
-        (448, "SEMANA DE PICO", peak_fmt, f" · {peak_sub}"),
+        (236, "MÉDIA SEMANAL (6M)", avg_fmt, f" · últ. 4 sem. {sma_last_fmt}"),
+        (448, "SEMANA DE PICO (6M)", peak_fmt, f" · {peak_sub}"),
     ]
     kpi_nodes: list[str] = []
     for kx, label, val_str, sub_str in kpis:
@@ -505,7 +528,7 @@ def render_svg(stats: dict[str, Any], theme: str) -> str:
         )
 
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="288" viewBox="0 0 900 288" role="img" aria-labelledby="{title_id} {desc_id}">
-  <title id="{title_id}">Ritmo de contribuições · últimos 12 meses</title>
+  <title id="{title_id}">Ritmo de contribuições · últimos 6 meses</title>
   <desc id="{desc_id}">{desc_text}</desc>
   <defs>
     <linearGradient id="{grad_id}" x1="0" y1="0" x2="0" y2="1">
@@ -605,7 +628,7 @@ def render_svg(stats: dict[str, Any], theme: str) -> str:
     <circle cx="0" cy="0" r="6.5" fill="{pal["cyan"]}" class="live-halo" />
     <circle cx="0" cy="0" r="3.5" fill="{pal["cyan"]}" />
   </g>
-  <text x="44" y="36.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="{pal["text_primary"]}">Ritmo de contribuições · últimos 12 meses</text>
+  <text x="44" y="36.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="{pal["text_primary"]}">Ritmo de contribuições · últimos 6 meses</text>
 
   <rect x="636" y="27.5" width="9" height="9" rx="2" fill="{pal["cyan"]}" opacity="{pal["peak_bar_opacity"]}" />
   <text x="650" y="36" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="{pal["text_muted"]}">Semana</text>
@@ -645,6 +668,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--username", default="jonhvito", help="Login do GitHub.")
     parser.add_argument("--out-dir", required=True, help="Diretorio de saida para os SVGs.")
     parser.add_argument("--input-json", default=None, help="Arquivo JSON GraphQL opcional (modo offline/teste).")
+    parser.add_argument(
+        "--weeks",
+        type=int,
+        default=DEFAULT_WINDOW_WEEKS,
+        help="Numero de semanas exibidas no grafico (0 = todas).",
+    )
     args = parser.parse_args(argv)
 
     if args.input_json:
@@ -656,7 +685,7 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         payload = fetch_contributions_graphql(args.username, token)
 
-    stats = parse_calendar(payload)
+    stats = parse_calendar(payload, window_weeks=args.weeks)
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 

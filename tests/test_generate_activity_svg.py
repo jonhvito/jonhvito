@@ -126,16 +126,42 @@ class TestGenerateActivitySvg(unittest.TestCase):
             self.assertIn("Sem atividade no período", svg)
             self.assertNotIn('stroke-dasharray="3 4"', svg)
 
-    def test_render_dark_and_light_svgs(self) -> None:
-        counts = [0] * 40 + [4, 119, 60, 53, 52, 46, 2, 6, 4, 43, 70, 41, 49]
+    def test_six_month_window_keeps_twelve_month_total_and_true_sma(self) -> None:
+        # 27 semanas iniciais (1a metade) com valores altos no final para testar a SMA real
+        early = [10] * 24 + [8, 12, 16]
+        recent = [4] + [0] * 24 + [26]
+        counts = early + recent  # 53 semanas
         payload = make_payload(counts)
-        stats = gen.parse_calendar(payload)
+        stats = gen.parse_calendar(payload, window_weeks=26)
+
+        self.assertEqual(stats["total"], sum(counts))
+        self.assertEqual(stats["active_days"], 29)
+        self.assertEqual(stats["window_weeks"], 26)
+        self.assertEqual(stats["window_total"], sum(recent))
+        self.assertEqual(len(stats["weekly"]), 26)
+        self.assertEqual(len(stats["counts"]), 26)
+        self.assertEqual(len(stats["sma4"]), 26)
+        # SMA(4) na primeira semana da janela usa as 3 semanas anteriores (8, 12, 16) + 4 = 10.0
+        self.assertEqual(stats["sma4"][0], 10.0)
+        self.assertAlmostEqual(stats["weekly_avg"], sum(recent) / 26.0)
+        self.assertEqual(stats["peak_count"], 26)
+        # make_payload concentra os commits no primeiro dia de cada semana (Dom)
+        self.assertEqual(stats["weekday_totals"], [0, 0, 0, 0, 0, 0, sum(recent)])
+
+    def test_render_dark_and_light_svgs(self) -> None:
+        counts = [10] * 27 + [0] * 13 + [4, 119, 60, 53, 52, 46, 2, 6, 4, 43, 70, 41, 49]
+        payload = make_payload(counts)
+        stats = gen.parse_calendar(payload, window_weeks=26)
         for theme in ("dark", "light"):
             svg = gen.render_svg(stats, theme)
             root = ET.fromstring(svg)
             self.assertEqual(root.attrib["width"], "900")
             self.assertEqual(root.attrib["height"], "288")
             self.assertEqual(root.attrib["viewBox"], "0 0 900 288")
+            self.assertIn("Ritmo de contribuições · últimos 6 meses", svg)
+            self.assertIn("CONTRIBUIÇÕES (12M)", svg)
+            self.assertIn("MÉDIA SEMANAL (6M)", svg)
+            self.assertIn("SEMANA DE PICO (6M)", svg)
             self.assertIn("@keyframes", svg)
             for kf in ("barWave", "dayWave", "travelPulse", "travelGlow", "pulseHalo"):
                 self.assertIn(f"@keyframes {kf}", svg)
@@ -144,11 +170,12 @@ class TestGenerateActivitySvg(unittest.TestCase):
             self.assertIn('keyPoints="0;1;1"', svg)
             self.assertNotIn("prefers-reduced-motion", svg)
             self.assertNotIn("CDATA", svg)
-            self.assertIn("549", svg)
+            self.assertIn("819", svg)  # total 12M (270 + 549)
+            self.assertIn("40 dias", svg)  # dias ativos 12M (27 + 13)
+            self.assertIn("21,1", svg)  # media semanal 6M (549 / 26)
+            self.assertIn("média 21,1", svg)
             self.assertIn("últ. 4 sem.", svg)
             self.assertIn('stroke-dasharray="3 4"', svg)
-            self.assertIn("média ", svg)
-            self.assertIn("13 dias", svg)
             self.assertIn("119", svg)
             self.assertIn("pico 119", svg)
             self.assertIn("Por dia da semana", svg)

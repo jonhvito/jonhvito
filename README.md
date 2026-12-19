@@ -168,7 +168,7 @@ O código destes projetos é privado. As telas abaixo usam dados fictícios, cri
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jonhvito/jonhvito/output/activity-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/jonhvito/jonhvito/output/activity-light.svg" />
-    <img alt="Gráfico semanal de contribuições e distribuição por dia da semana de jonhvito nos últimos 12 meses" src="https://raw.githubusercontent.com/jonhvito/jonhvito/output/activity-light.svg" width="100%" />
+    <img alt="Gráfico semanal de contribuições dos últimos 6 meses, distribuição por dia da semana e total de 12 meses de jonhvito" src="https://raw.githubusercontent.com/jonhvito/jonhvito/output/activity-light.svg" width="100%" />
   </picture>
 </p>
 
