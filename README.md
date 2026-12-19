@@ -164,11 +164,13 @@ O código destes projetos é privado. As telas abaixo usam dados fictícios, cri
 
 ## Atividade
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jonhvito/jonhvito/output/github-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/jonhvito/jonhvito/output/github-snake.svg" />
-  <img alt="Animação Snake do gráfico de contribuições de jonhvito" src="https://raw.githubusercontent.com/jonhvito/jonhvito/output/github-snake.svg" width="100%" />
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jonhvito/jonhvito/output/activity-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/jonhvito/jonhvito/output/activity-light.svg" />
+    <img alt="Gráfico semanal de contribuições e distribuição por dia da semana de jonhvito nos últimos 12 meses" src="https://raw.githubusercontent.com/jonhvito/jonhvito/output/activity-light.svg" width="100%" />
+  </picture>
+</p>
 
 ---
 

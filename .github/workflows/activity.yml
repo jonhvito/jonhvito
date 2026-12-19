@@ -1,0 +1,53 @@
+name: Atualizar Atividade
+
+on:
+  schedule:
+    # Todos os dias às 09:17 UTC (06:17 em João Pessoa).
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/generate_activity_svg.py"
+      - "tests/test_generate_activity_svg.py"
+      - ".github/workflows/activity.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-activity
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Executar testes unitários
+        run: python -m unittest discover -s tests -v
+
+      - name: Gerar SVGs animados para os temas claro e escuro
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/generate_activity_svg.py --username jonhvito --out-dir dist
+
+      - name: Publicar SVGs na branch output
+        uses: crazy-max/ghaction-github-pages@v5.0.0
+        with:
+          target_branch: output
+          build_dir: dist
+          keep_history: true
+          allow_empty_commit: false
+          jekyll: false
+          commit_message: "Atualiza gráfico de atividade"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
