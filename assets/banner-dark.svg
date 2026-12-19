@@ -1,47 +1,173 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="206" viewBox="0 0 900 206" role="img" aria-labelledby="banner-title banner-desc">
-  <title id="banner-title">João Victor</title>
-  <desc id="banner-desc">Software, Dados e Estatística. UFPB, UNICIVE e GEDAD / TJPB.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="214" viewBox="0 0 900 214" role="img" aria-labelledby="banner-title-dark banner-desc-dark">
+  <title id="banner-title-dark">João Victor</title>
+  <desc id="banner-desc-dark">Software, Dados e Estatística. GEDAD / TJPB, Estatística na UFPB e Segurança da Informação na UNICIVE.</desc>
   <defs>
-    <linearGradient id="area-dark" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#58C4DC" stop-opacity="0.14" />
-      <stop offset="100%" stop-color="#58C4DC" stop-opacity="0" />
+    <clipPath id="card-clip-dark">
+      <rect x="1" y="1" width="898" height="212" rx="16" />
+    </clipPath>
+    <linearGradient id="bg-grad-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D1117" />
+      <stop offset="100%" stop-color="#111926" />
     </linearGradient>
+    <radialGradient id="glow-cyan-dark" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#58C4DC" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#58C4DC" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow-blue-dark" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#60A5FA" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="bar-grad-dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#58C4DC" />
+      <stop offset="52%" stop-color="#60A5FA" />
+      <stop offset="100%" stop-color="#34D399" />
+    </linearGradient>
+    <linearGradient id="ci-grad-dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#58C4DC" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#58C4DC" stop-opacity="0.03" />
+    </linearGradient>
+    <pattern id="dots-dark" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1" fill="#30363D" opacity="0.45" />
+    </pattern>
+    <style>
+      .hbar {
+        transform-origin: 0 0;
+        opacity: 0.20;
+        animation: histWave 6.4s ease-in-out infinite;
+      }
+      .bell-glow {
+        stroke-dasharray: 74.9 529.1;
+        stroke-dashoffset: 74.9;
+        opacity: 0;
+        animation: bellGlow 6.4s linear infinite;
+      }
+      .bell-pulse {
+        stroke-dasharray: 51.7 529.1;
+        stroke-dashoffset: 51.7;
+        opacity: 0;
+        animation: bellPulse 6.4s linear infinite;
+      }
+      .live-halo {
+        transform-origin: 0 0;
+        animation: pulseHalo 2.6s ease-out infinite;
+      }
+      .peak-halo {
+        transform-origin: 0 0;
+        animation: pulsePeak 2.8s ease-out infinite;
+      }
+      @keyframes histWave {
+        0%, 24%, 100% { opacity: 0.20; transform: scaleY(1); }
+        6% { opacity: 0.56; transform: scaleY(1.06); }
+      }
+      @keyframes bellGlow {
+        0% { stroke-dashoffset: 74.9; opacity: 0; }
+        8% { opacity: 0.34; }
+        80% { opacity: 0.34; }
+        84% { stroke-dashoffset: -294.2; opacity: 0.20; }
+        92%, 100% { stroke-dashoffset: -369.1; opacity: 0; }
+      }
+      @keyframes bellPulse {
+        0% { stroke-dashoffset: 51.7; opacity: 0; }
+        8% { opacity: 0.95; }
+        80% { opacity: 0.95; }
+        84% { stroke-dashoffset: -317.4; opacity: 0.55; }
+        92%, 100% { stroke-dashoffset: -369.1; opacity: 0; }
+      }
+      @keyframes pulseHalo {
+        0% { transform: scale(0.8); opacity: 0.65; }
+        75%, 100% { transform: scale(2.15); opacity: 0; }
+      }
+      @keyframes pulsePeak {
+        0% { transform: scale(0.85); opacity: 0.52; }
+        75%, 100% { transform: scale(2.0); opacity: 0; }
+      }
+    </style>
   </defs>
-  <rect x="1" y="1" width="898" height="204" rx="16" fill="#0D1117" stroke="#30363D" />
-  <rect x="44" y="38" width="4.5" height="130" rx="2.25" fill="#58C4DC" />
-  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
-    <text x="66" y="84" fill="#E6EDF3" font-size="42" font-weight="700" letter-spacing="-0.5">João Victor</text>
-    <text x="66" y="118" fill="#58C4DC" font-size="20" font-weight="500">Software · Dados · Estatística</text>
+
+  <!-- Card background and clipped atmosphere -->
+  <rect x="1" y="1" width="898" height="212" rx="16" fill="url(#bg-grad-dark)" stroke="#30363D" />
+  <g clip-path="url(#card-clip-dark)">
+    <circle cx="700" cy="108" r="260" fill="url(#glow-cyan-dark)" />
+    <circle cx="835" cy="36" r="175" fill="url(#glow-blue-dark)" />
+    <rect x="480" y="0" width="420" height="214" fill="url(#dots-dark)" />
+  </g>
+
+  <!-- Left gradient accent bar -->
+  <rect x="38" y="34" width="4.5" height="146" rx="2.25" fill="url(#bar-grad-dark)" />
+
+  <!-- Eyebrow -->
+  <g transform="translate(65, 46)">
+    <circle cx="0" cy="0" r="6" fill="#58C4DC" class="live-halo" />
+    <circle cx="0" cy="0" r="3.2" fill="#58C4DC" />
+  </g>
+  <text x="78" y="50" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="0.8" fill="#8B949E">@JONHVITO · JOÃO PESSOA, PB</text>
+
+  <!-- Hero title and subtitle -->
+  <text x="60" y="98" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="-0.8" fill="#F0F6FC">João Victor</text>
+  <text x="60" y="128" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="500" fill="#58C4DC">Software · Dados · Estatística</text>
+
+  <!-- Three color-coded institutional pills -->
+  <g>
+    <rect x="60" y="148" width="120" height="28" rx="14" fill="#161B22" stroke="#30363D" />
+    <circle cx="74" cy="162" r="3.2" fill="#58C4DC" />
+    <text x="84" y="166" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#C9D1D9">GEDAD / TJPB</text>
   </g>
   <g>
-    <rect x="66" y="138" width="276" height="30" rx="15" fill="#161B22" stroke="#30363D" />
-    <text x="204" y="157.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#8B949E">UFPB · UNICIVE · GEDAD / TJPB</text>
+    <rect x="188" y="148" width="164" height="28" rx="14" fill="#161B22" stroke="#30363D" />
+    <circle cx="202" cy="162" r="3.2" fill="#60A5FA" />
+    <text x="212" y="166" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#C9D1D9">Estatística · UFPB</text>
   </g>
-  <g fill="none" stroke="#30363D" stroke-width="1">
-    <path d="M560 46V160H854" />
-    <path d="M560 84H854M560 122H854M633 46V160M707 46V160M780 46V160" opacity="0.5" />
+  <g>
+    <rect x="360" y="148" width="122" height="28" rx="14" fill="#161B22" stroke="#30363D" />
+    <circle cx="374" cy="162" r="3.2" fill="#34D399" />
+    <text x="384" y="166" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#C9D1D9">SI · UNICIVE</text>
   </g>
-  <g fill="#30363D" opacity="0.55">
-    <circle cx="596" cy="65" r="1.5" />
-    <circle cx="670" cy="65" r="1.5" />
-    <circle cx="743" cy="65" r="1.5" />
-    <circle cx="817" cy="65" r="1.5" />
-    <circle cx="596" cy="103" r="1.5" />
-    <circle cx="670" cy="103" r="1.5" />
-    <circle cx="743" cy="103" r="1.5" />
-    <circle cx="817" cy="103" r="1.5" />
+
+  <!-- Right analytical panel -->
+  <rect x="524" y="24" width="344" height="166" rx="12" fill="#161B22" fill-opacity="0.92" stroke="#30363D" />
+  <line x1="525" y1="50" x2="867" y2="50" stroke="#30363D" opacity="0.6" />
+  <circle cx="540" cy="37" r="3.2" fill="#58C4DC" />
+  <circle cx="552" cy="37" r="3.2" fill="#60A5FA" />
+  <circle cx="564" cy="37" r="3.2" fill="#34D399" />
+  <text x="854" y="40.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#8B949E">distribuicao.py · N(μ, σ²)</text>
+
+  <!-- Confidence note -->
+  <text x="854" y="69" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#8B949E">68,3% (±1σ)</text>
+
+  <!-- Plot guides -->
+  <line x1="544.0" y1="115" x2="848.0" y2="115" stroke="#30363D" stroke-width="1" opacity="0.35" />
+  <line x1="544.0" y1="162.0" x2="848.0" y2="162.0" stroke="#30363D" stroke-width="1" opacity="0.85" />
+
+  <!-- Empirical histogram -->
+  <g transform="translate(557.77, 162.00)"><rect x="0" y="-3.00" width="13.0" height="3.00" rx="2.5" fill="#58C4DC" class="hbar" style="animation-delay:0.00s" /></g><g transform="translate(576.59, 162.00)"><rect x="0" y="-8.79" width="13.0" height="8.79" rx="2.5" fill="#58C4DC" class="hbar" style="animation-delay:0.38s" /></g><g transform="translate(595.40, 162.00)"><rect x="0" y="-15.42" width="13.0" height="15.42" rx="2.5" fill="#58C4DC" class="hbar" style="animation-delay:0.77s" /></g><g transform="translate(614.22, 162.00)"><rect x="0" y="-33.05" width="13.0" height="33.05" rx="2.5" fill="#58C4DC" class="hbar" style="animation-delay:1.15s" /></g><g transform="translate(633.04, 162.00)"><rect x="0" y="-48.00" width="13.0" height="48.00" rx="2.5" fill="#58C4DC" class="hbar" style="animation-delay:1.53s" /></g><g transform="translate(651.86, 162.00)"><rect x="0" y="-77.04" width="13.0" height="77.04" rx="2.5" fill="#58C4DC" class="hbar" style="animation-delay:1.92s" /></g><g transform="translate(670.68, 162.00)"><rect x="0" y="-85.98" width="13.0" height="85.98" rx="2.5" fill="#58C4DC" class="hbar" style="animation-delay:2.30s" /></g><g transform="translate(689.50, 162.00)"><rect x="0" y="-90.24" width="13.0" height="90.24" rx="2.5" fill="#58C4DC" class="hbar" style="animation-delay:2.69s" /></g><g transform="translate(708.32, 162.00)"><rect x="0" y="-82.47" width="13.0" height="82.47" rx="2.5" fill="#58C4DC" class="hbar" style="animation-delay:3.07s" /></g><g transform="translate(727.14, 162.00)"><rect x="0" y="-76.33" width="13.0" height="76.33" rx="2.5" fill="#58C4DC" class="hbar" style="animation-delay:3.45s" /></g><g transform="translate(745.96, 162.00)"><rect x="0" y="-45.98" width="13.0" height="45.98" rx="2.5" fill="#58C4DC" class="hbar" style="animation-delay:3.84s" /></g><g transform="translate(764.78, 162.00)"><rect x="0" y="-33.98" width="13.0" height="33.98" rx="2.5" fill="#58C4DC" class="hbar" style="animation-delay:4.22s" /></g><g transform="translate(783.60, 162.00)"><rect x="0" y="-14.75" width="13.0" height="14.75" rx="2.5" fill="#58C4DC" class="hbar" style="animation-delay:4.60s" /></g><g transform="translate(802.41, 162.00)"><rect x="0" y="-9.02" width="13.0" height="9.02" rx="2.5" fill="#58C4DC" class="hbar" style="animation-delay:4.99s" /></g><g transform="translate(821.23, 162.00)"><rect x="0" y="-3.00" width="13.0" height="3.00" rx="2.5" fill="#58C4DC" class="hbar" style="animation-delay:5.37s" /></g>
+
+  <!-- Shaded +-1 sigma confidence interval -->
+  <path d="M 645.33 162.00 L 645.33 104.99 L 649.56 100.25 L 653.78 95.58 L 658.00 91.05 L 662.22 86.73 L 666.44 82.71 L 670.67 79.05 L 674.89 75.82 L 679.11 73.08 L 683.33 70.89 L 687.56 69.30 L 691.78 68.33 L 696.00 68.00 L 700.22 68.33 L 704.44 69.30 L 708.67 70.89 L 712.89 73.08 L 717.11 75.82 L 721.33 79.05 L 725.56 82.71 L 729.78 86.73 L 734.00 91.05 L 738.22 95.58 L 742.44 100.25 L 746.67 104.99 L 746.67 162.00 Z" fill="url(#ci-grad-dark)" />
+  <line x1="645.33" y1="104.99" x2="645.33" y2="162.0" stroke="#58C4DC" stroke-width="1" stroke-dasharray="2 3" opacity="0.35" />
+  <line x1="746.67" y1="104.99" x2="746.67" y2="162.0" stroke="#58C4DC" stroke-width="1" stroke-dasharray="2 3" opacity="0.35" />
+
+  <!-- Dashed mean line -->
+  <line x1="696.00" y1="68.0" x2="696.00" y2="162.0" stroke="#8B949E" stroke-width="1" stroke-dasharray="3 3" opacity="0.65" />
+
+  <!-- Gaussian curve + synchronized glow/comet tracer -->
+  <path d="M 544.00 160.96 L 550.33 160.49 L 556.67 159.86 L 563.00 159.00 L 569.33 157.87 L 575.67 156.40 L 582.00 154.52 L 588.33 152.17 L 594.67 149.28 L 601.00 145.79 L 607.33 141.67 L 613.67 136.90 L 620.00 131.48 L 626.33 125.48 L 632.67 118.96 L 639.00 112.08 L 645.33 104.99 L 651.67 97.90 L 658.00 91.05 L 664.33 84.68 L 670.67 79.05 L 677.00 74.38 L 683.33 70.89 L 689.67 68.73 L 696.00 68.00 L 702.33 68.73 L 708.67 70.89 L 715.00 74.38 L 721.33 79.05 L 727.67 84.68 L 734.00 91.05 L 740.33 97.90 L 746.67 104.99 L 753.00 112.08 L 759.33 118.96 L 765.67 125.48 L 772.00 131.48 L 778.33 136.90 L 784.67 141.67 L 791.00 145.79 L 797.33 149.28 L 803.67 152.17 L 810.00 154.52 L 816.33 156.40 L 822.67 157.87 L 829.00 159.00 L 835.33 159.86 L 841.67 160.49 L 848.00 160.96" fill="none" stroke="#58C4DC" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 544.00 160.96 L 550.33 160.49 L 556.67 159.86 L 563.00 159.00 L 569.33 157.87 L 575.67 156.40 L 582.00 154.52 L 588.33 152.17 L 594.67 149.28 L 601.00 145.79 L 607.33 141.67 L 613.67 136.90 L 620.00 131.48 L 626.33 125.48 L 632.67 118.96 L 639.00 112.08 L 645.33 104.99 L 651.67 97.90 L 658.00 91.05 L 664.33 84.68 L 670.67 79.05 L 677.00 74.38 L 683.33 70.89 L 689.67 68.73 L 696.00 68.00 L 702.33 68.73 L 708.67 70.89 L 715.00 74.38 L 721.33 79.05 L 727.67 84.68 L 734.00 91.05 L 740.33 97.90 L 746.67 104.99 L 753.00 112.08 L 759.33 118.96 L 765.67 125.48 L 772.00 131.48 L 778.33 136.90 L 784.67 141.67 L 791.00 145.79 L 797.33 149.28 L 803.67 152.17 L 810.00 154.52 L 816.33 156.40 L 822.67 157.87 L 829.00 159.00 L 835.33 159.86 L 841.67 160.49 L 848.00 160.96" fill="none" stroke="#58C4DC" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" class="bell-glow" />
+  <path d="M 544.00 160.96 L 550.33 160.49 L 556.67 159.86 L 563.00 159.00 L 569.33 157.87 L 575.67 156.40 L 582.00 154.52 L 588.33 152.17 L 594.67 149.28 L 601.00 145.79 L 607.33 141.67 L 613.67 136.90 L 620.00 131.48 L 626.33 125.48 L 632.67 118.96 L 639.00 112.08 L 645.33 104.99 L 651.67 97.90 L 658.00 91.05 L 664.33 84.68 L 670.67 79.05 L 677.00 74.38 L 683.33 70.89 L 689.67 68.73 L 696.00 68.00 L 702.33 68.73 L 708.67 70.89 L 715.00 74.38 L 721.33 79.05 L 727.67 84.68 L 734.00 91.05 L 740.33 97.90 L 746.67 104.99 L 753.00 112.08 L 759.33 118.96 L 765.67 125.48 L 772.00 131.48 L 778.33 136.90 L 784.67 141.67 L 791.00 145.79 L 797.33 149.28 L 803.67 152.17 L 810.00 154.52 L 816.33 156.40 L 822.67 157.87 L 829.00 159.00 L 835.33 159.86 L 841.67 160.49 L 848.00 160.96" fill="none" stroke="#A5F3FC" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" class="bell-pulse" />
+
+  <!-- Peak node -->
+  <g transform="translate(696.00, 68.0)">
+    <circle cx="0" cy="0" r="7.5" fill="#58C4DC" class="peak-halo" />
+    <circle cx="0" cy="0" r="3.8" fill="#161B22" stroke="#58C4DC" stroke-width="2" />
   </g>
-  <path d="M582 138 L644 115 L707 125 L770 79 L834 58 L834 160 L582 160 Z" fill="url(#area-dark)" />
-  <path d="M582 138 L644 115 L707 125 L770 79 L834 58" fill="none" stroke="#58C4DC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" />
-  <g fill="#58C4DC" opacity="0.22">
-    <circle cx="770" cy="79" r="8" />
-    <circle cx="834" cy="58" r="9" />
+
+  <!-- Continuous gliding tracer dot -->
+  <g class="tracer" opacity="0">
+    <circle cx="0" cy="0" r="8" fill="#58C4DC" opacity="0.30" />
+    <circle cx="0" cy="0" r="3.4" fill="#A5F3FC" stroke="#58C4DC" stroke-width="1.2" />
+    <animateMotion path="M 544.00 160.96 L 550.33 160.49 L 556.67 159.86 L 563.00 159.00 L 569.33 157.87 L 575.67 156.40 L 582.00 154.52 L 588.33 152.17 L 594.67 149.28 L 601.00 145.79 L 607.33 141.67 L 613.67 136.90 L 620.00 131.48 L 626.33 125.48 L 632.67 118.96 L 639.00 112.08 L 645.33 104.99 L 651.67 97.90 L 658.00 91.05 L 664.33 84.68 L 670.67 79.05 L 677.00 74.38 L 683.33 70.89 L 689.67 68.73 L 696.00 68.00 L 702.33 68.73 L 708.67 70.89 L 715.00 74.38 L 721.33 79.05 L 727.67 84.68 L 734.00 91.05 L 740.33 97.90 L 746.67 104.99 L 753.00 112.08 L 759.33 118.96 L 765.67 125.48 L 772.00 131.48 L 778.33 136.90 L 784.67 141.67 L 791.00 145.79 L 797.33 149.28 L 803.67 152.17 L 810.00 154.52 L 816.33 156.40 L 822.67 157.87 L 829.00 159.00 L 835.33 159.86 L 841.67 160.49 L 848.00 160.96" dur="6.4s" begin="0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.84;1" />
+    <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.06;0.82;0.92;1" dur="6.4s" begin="0s" repeatCount="indefinite" />
   </g>
-  <g fill="#0D1117" stroke="#58C4DC" stroke-width="2.2">
-    <circle cx="582" cy="138" r="4" />
-    <circle cx="644" cy="115" r="4" />
-    <circle cx="707" cy="125" r="4" />
-    <circle cx="770" cy="79" r="4.5" />
-    <circle cx="834" cy="58" r="4.5" />
-  </g>
+
+  <!-- Sigma ticks -->
+  <text x="594.67" y="178" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#8B949E">-2σ</text><text x="645.33" y="178" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#8B949E">-σ</text><text x="696.00" y="178" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#58C4DC">μ</text><text x="746.67" y="178" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#8B949E">+σ</text><text x="797.33" y="178" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#8B949E">+2σ</text>
 </svg>
