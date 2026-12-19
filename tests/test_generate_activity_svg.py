@@ -124,6 +124,7 @@ class TestGenerateActivitySvg(unittest.TestCase):
             self.assertEqual(root.attrib["viewBox"], "0 0 900 288")
             self.assertIn("sem registro", svg)
             self.assertIn("Sem atividade no período", svg)
+            self.assertNotIn('stroke-dasharray="3 4"', svg)
 
     def test_render_dark_and_light_svgs(self) -> None:
         counts = [0] * 40 + [4, 119, 60, 53, 52, 46, 2, 6, 4, 43, 70, 41, 49]
@@ -144,6 +145,9 @@ class TestGenerateActivitySvg(unittest.TestCase):
             self.assertNotIn("prefers-reduced-motion", svg)
             self.assertNotIn("CDATA", svg)
             self.assertIn("549", svg)
+            self.assertIn("últ. 4 sem.", svg)
+            self.assertIn('stroke-dasharray="3 4"', svg)
+            self.assertIn("média ", svg)
             self.assertIn("13 dias", svg)
             self.assertIn("119", svg)
             self.assertIn("pico 119", svg)

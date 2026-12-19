@@ -353,7 +353,20 @@ def render_svg(stats: dict[str, Any], theme: str) -> str:
         grid_lines.append(
             f'<text x="53" y="{ty + 3.5:.1f}" text-anchor="end" '
             f'font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" '
-            f'font-size="10" fill="{pal["text_muted"]}">{fmt_int(tick_val)}</text>'
+            f'font-size="11" fill="{pal["text_muted"]}">{fmt_int(tick_val)}</text>'
+        )
+
+    mean_markup = ""
+    if weekly_avg > 0:
+        y_avg = y_of(weekly_avg)
+        mean_lbl_y = clamp(y_avg - 5.0, plot_y0 + 10.0, plot_y1 - 4.0)
+        mean_markup = (
+            f'<line x1="{plot_x0:.1f}" y1="{y_avg:.2f}" x2="{plot_x1:.1f}" y2="{y_avg:.2f}" '
+            f'stroke="{pal["text_muted"]}" stroke-width="1" stroke-dasharray="3 4" opacity="0.7" />'
+            f'<text x="{plot_x0 + 6.0:.1f}" y="{mean_lbl_y:.2f}" '
+            f'font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" '
+            f'font-size="11" fill="{pal["text_muted"]}" stroke="{pal["card_bg"]}" '
+            f'stroke-width="3" paint-order="stroke">média {avg_fmt}</text>'
         )
 
     bar_nodes: list[str] = []
@@ -385,7 +398,7 @@ def render_svg(stats: dict[str, Any], theme: str) -> str:
                 month_labels.append(
                     f'<text x="{cx:.1f}" y="257" text-anchor="middle" '
                     f'font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" '
-                    f'font-size="10" fill="{pal["text_muted"]}">{MONTHS_PT[month - 1]}</text>'
+                    f'font-size="11" fill="{pal["text_muted"]}">{MONTHS_PT[month - 1]}</text>'
                 )
                 last_label_x = cx
 
@@ -408,7 +421,7 @@ def render_svg(stats: dict[str, Any], theme: str) -> str:
             f"</g>"
             f'<text x="{lbl_x:.1f}" y="{lbl_y:.1f}" text-anchor="{anchor}" '
             f'font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" '
-            f'font-size="10" fill="{pal["text_muted"]}">pico {peak_fmt}</text>'
+            f'font-size="11" fill="{pal["text_muted"]}">pico {peak_fmt}</text>'
         )
 
     tracer_markup = ""
@@ -454,12 +467,12 @@ def render_svg(stats: dict[str, Any], theme: str) -> str:
         day_rows.append(
             f'<text x="680" y="{row_y + 8.5:.1f}" '
             f'font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" '
-            f'font-size="10.5" fill="{lbl_col}">{WEEKDAYS_SHORT_PT[k]}</text>'
+            f'font-size="11.5" fill="{lbl_col}">{WEEKDAYS_SHORT_PT[k]}</text>'
             f'<rect x="712" y="{row_y}" width="114" height="10" rx="5" fill="{pal["track"]}" />'
             f"{fill_markup}"
             f'<text x="862" y="{row_y + 8.5:.1f}" text-anchor="end" '
             f'font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" '
-            f'font-size="10.5" fill="{lbl_col}">{fmt_int(wd_val)}</text>'
+            f'font-size="11.5" fill="{lbl_col}">{fmt_int(wd_val)}</text>'
         )
 
     wd_footer = (
@@ -474,7 +487,7 @@ def render_svg(stats: dict[str, Any], theme: str) -> str:
 
     kpis = [
         (24, "CONTRIBUIÇÕES (12M)", total_fmt, f" · {active_days} dias"),
-        (236, "MÉDIA SEMANAL", avg_fmt, f" · atual {sma_last_fmt}"),
+        (236, "MÉDIA SEMANAL", avg_fmt, f" · últ. 4 sem. {sma_last_fmt}"),
         (448, "SEMANA DE PICO", peak_fmt, f" · {peak_sub}"),
     ]
     kpi_nodes: list[str] = []
@@ -483,7 +496,7 @@ def render_svg(stats: dict[str, Any], theme: str) -> str:
             f'<g transform="translate({kx}, 54)">'
             f'<rect x="0.5" y="0.5" width="199" height="45" rx="10" fill="{pal["card_bg"]}" stroke="{pal["border"]}" />'
             f'<text x="12" y="16.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" '
-            f'font-size="9.5" letter-spacing="0.4" fill="{pal["text_muted"]}">{escape(label)}</text>'
+            f'font-size="10.5" letter-spacing="0.4" fill="{pal["text_muted"]}">{escape(label)}</text>'
             f'<text x="12" y="36.5" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Helvetica, Arial, sans-serif" '
             f'font-size="18" font-weight="700" fill="{pal["text_primary"]}">{escape(val_str)}'
             f'<tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" '
@@ -592,12 +605,12 @@ def render_svg(stats: dict[str, Any], theme: str) -> str:
     <circle cx="0" cy="0" r="6.5" fill="{pal["cyan"]}" class="live-halo" />
     <circle cx="0" cy="0" r="3.5" fill="{pal["cyan"]}" />
   </g>
-  <text x="44" y="36.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600" fill="{pal["text_primary"]}">Ritmo de contribuições · últimos 12 meses</text>
+  <text x="44" y="36.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="{pal["text_primary"]}">Ritmo de contribuições · últimos 12 meses</text>
 
   <rect x="636" y="27.5" width="9" height="9" rx="2" fill="{pal["cyan"]}" opacity="{pal["peak_bar_opacity"]}" />
-  <text x="650" y="36" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="{pal["text_muted"]}">Semana</text>
+  <text x="650" y="36" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="{pal["text_muted"]}">Semana</text>
   <line x1="708" y1="32" x2="724" y2="32" stroke="{pal["cyan"]}" stroke-width="2.4" stroke-linecap="round" />
-  <text x="730" y="36" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="{pal["text_muted"]}">Média móvel (4 sem.)</text>
+  <text x="730" y="36" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="{pal["text_muted"]}">Média móvel (4 sem.)</text>
 
   <!-- KPI strip -->
   {"".join(kpi_nodes)}
@@ -605,6 +618,7 @@ def render_svg(stats: dict[str, Any], theme: str) -> str:
   <!-- Main time-series card -->
   <rect x="24.5" y="112.5" width="623" height="155" rx="12" fill="{pal["card_bg"]}" stroke="{pal["border"]}" />
   {"".join(grid_lines)}
+  {mean_markup}
   {"".join(bar_nodes)}
   <path d="{area_d}" fill="url(#{grad_id})" />
   <path d="{line_d}" fill="none" stroke="{pal["cyan"]}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
@@ -620,7 +634,7 @@ def render_svg(stats: dict[str, Any], theme: str) -> str:
   <circle cx="684" cy="74" r="4.5" fill="{pal["emerald"]}" />
   <text x="696" y="78.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="{pal["text_primary"]}">Por dia da semana</text>
   {"".join(day_rows)}
-  <text x="680" y="254" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="{pal["text_muted"]}">{escape(wd_footer)}</text>
+  <text x="680" y="254" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="{pal["text_muted"]}">{escape(wd_footer)}</text>
 </svg>
 """
     return svg
