@@ -79,8 +79,79 @@ Combino desenvolvimento de software e Estatística para construir APIs, aplicaç
   </tr>
 </table>
 
+## Sistemas internos e projetos privados
+
+O código destes projetos é privado. As telas abaixo usam dados fictícios, criados para demonstração.
+
+<table width="100%">
+  <tr>
+    <td valign="top" width="50%">
+      <a href="https://jonhvito.com.br/pt/projects/seeu-mapeamento-dashboard"><img src="./assets/projetos/seeu-indicadores.png" alt="Tela do SEEU: Mapeamento e Dashboard com dados fictícios" width="100%" /></a><br />
+      <strong><a href="https://jonhvito.com.br/pt/projects/seeu-mapeamento-dashboard">SEEU: Mapeamento e Dashboard</a></strong><br />
+      Pipeline em Python e SQL e painel de indicadores por comarca, classe processual e tempo sem movimento.<br /><br />
+      <code>Python</code> <code>SQL</code> <code>Streamlit</code> <code>Altair</code> <code>PostgreSQL</code><br /><br />
+      <a href="https://jonhvito.com.br/pt/projects/seeu-mapeamento-dashboard">Ver detalhes</a>
+    </td>
+    <td valign="top" width="50%">
+      <a href="https://jonhvito.com.br/pt/projects/metas-datajud"><img src="./assets/projetos/metajus.png" alt="Tela do MetaJus com dados fictícios" width="100%" /></a><br />
+      <strong><a href="https://jonhvito.com.br/pt/projects/metas-datajud">MetaJus</a></strong><br />
+      App desktop que calcula as metas do CNJ de 2026 a partir do DataJud, com memória de cálculo e conferência.<br /><br />
+      <code>Python</code> <code>PySide6</code> <code>pandas</code> <code>openpyxl</code><br /><br />
+      <a href="https://jonhvito.com.br/pt/projects/metas-datajud">Ver detalhes</a>
+    </td>
+  </tr>
+  <tr>
+    <td valign="top" width="50%">
+      <a href="https://jonhvito.com.br/pt/projects/evolve"><img src="./assets/projetos/evolve.png" alt="Tela do Evolve com dados fictícios" width="100%" /></a><br />
+      <strong><a href="https://jonhvito.com.br/pt/projects/evolve">Evolve</a></strong><br />
+      Piloto de gestão da qualidade que conecta projetos, processos, riscos, indicadores e auditorias.<br /><br />
+      <code>Django</code> <code>Next.js</code> <code>TypeScript</code> <code>PostgreSQL</code><br /><br />
+      <a href="https://jonhvito.com.br/pt/projects/evolve">Ver detalhes</a>
+    </td>
+    <td valign="top" width="50%">
+      <a href="https://jonhvito.com.br/pt/projects/relatorix"><img src="./assets/projetos/relatorix.png" alt="Tela do Relatorix com dados fictícios" width="100%" /></a><br />
+      <strong><a href="https://jonhvito.com.br/pt/projects/relatorix">Relatorix</a></strong><br />
+      App desktop que padroniza nomes de unidades em planilhas e gera relatórios em lote em PDF e XLSX.<br /><br />
+      <code>Python</code> <code>Tkinter</code> <code>pandas</code> <code>ReportLab</code><br /><br />
+      <a href="https://jonhvito.com.br/pt/projects/relatorix">Ver detalhes</a>
+    </td>
+  </tr>
+  <tr>
+    <td valign="top" width="50%">
+      <a href="https://jonhvito.com.br/pt/projects/sistema-acolhimento"><img src="./assets/projetos/acolhimento.png" alt="Tela do Sistema de Acolhimento com dados fictícios" width="100%" /></a><br />
+      <strong><a href="https://jonhvito.com.br/pt/projects/sistema-acolhimento">Sistema de Acolhimento</a></strong><br />
+      Cadastro e acompanhamento de serviços de acolhimento, com capacidade, convênios e relatórios.<br /><br />
+      <code>Django</code> <code>React</code> <code>PostgreSQL</code> <code>Docker</code><br /><br />
+      <a href="https://jonhvito.com.br/pt/projects/sistema-acolhimento">Ver detalhes</a>
+    </td>
+    <td valign="top" width="50%">
+      <a href="https://jonhvito.com.br/pt/projects/gestao-terceirizados"><img src="./assets/projetos/terceirizados.png" alt="Tela do Gestão de Empresas Terceirizadas com dados fictícios" width="100%" /></a><br />
+      <strong><a href="https://jonhvito.com.br/pt/projects/gestao-terceirizados">Gestão de Empresas Terceirizadas</a></strong><br />
+      Empresas contratadas, vínculos de colaboradores, painel estatístico e importação validada de planilhas.<br /><br />
+      <code>Django</code> <code>React</code> <code>PostgreSQL</code> <code>openpyxl</code><br /><br />
+      <a href="https://jonhvito.com.br/pt/projects/gestao-terceirizados">Ver detalhes</a>
+    </td>
+  </tr>
+  <tr>
+    <td valign="top" width="50%">
+      <a href="https://jonhvito.com.br/pt/projects/interliga"><img src="./assets/projetos/interliga.png" alt="Tela do Interliga com dados fictícios" width="100%" /></a><br />
+      <strong><a href="https://jonhvito.com.br/pt/projects/interliga">Interliga</a></strong><br />
+      Fluxo de demandas entre setores, com etapas, anexos, histórico e permissões por perfil.<br /><br />
+      <code>Django</code> <code>React</code> <code>PostgreSQL</code> <code>Docker</code><br /><br />
+      <a href="https://jonhvito.com.br/pt/projects/interliga">Ver detalhes</a>
+    </td>
+    <td valign="top" width="50%">
+      <a href="https://jonhvito.com.br/pt/projects/palpiteiro"><img src="./assets/projetos/palpiteiro.png" alt="Tela do Palpiteiro com dados fictícios" width="100%" /></a><br />
+      <strong><a href="https://jonhvito.com.br/pt/projects/palpiteiro">Palpiteiro</a></strong><br />
+      Assistente de terminal que planeja tarefas e as distribui entre diferentes CLIs de programação.<br /><br />
+      <code>Python</code> <code>Textual</code> <code>SQLite</code> <code>pytest</code><br /><br />
+      <a href="https://jonhvito.com.br/pt/projects/palpiteiro">Ver detalhes</a>
+    </td>
+  </tr>
+</table>
+
 <p>
-  Veja também o projeto de estudo <a href="https://jonhvito.github.io/pratica-python-basico/"><strong>Python, de cabeça</strong></a> (<a href="https://github.com/jonhvito/pratica-python-basico">código</a>) e o catálogo completo com os 18 projetos, incluindo sistemas internos e automações com código privado (SEEU, Relatorix, Evolve e Metas DataJud), em <a href="https://jonhvito.com.br/pt/projects">jonhvito.com.br/pt/projects</a>.
+  Veja também o projeto de estudo <a href="https://jonhvito.github.io/pratica-python-basico/"><strong>Python, de cabeça</strong></a> (<a href="https://github.com/jonhvito/pratica-python-basico">código</a>) e o catálogo completo com os 18 projetos em <a href="https://jonhvito.com.br/pt/projects">jonhvito.com.br/pt/projects</a>.
 </p>
 
 ## Atividade
