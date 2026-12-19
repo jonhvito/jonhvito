@@ -329,6 +329,7 @@ def render_svg(stats: dict[str, Any], theme: str) -> str:
     top_day_pct: int = stats["top_day_pct"]
 
     total_fmt = fmt_int(total)
+    window_total_fmt = fmt_int(stats["window_total"])
     avg_fmt = fmt_dec(weekly_avg)
     sma_last_fmt = fmt_dec(sma_last)
     peak_fmt = fmt_int(peak_count)
@@ -504,12 +505,12 @@ def render_svg(stats: dict[str, Any], theme: str) -> str:
         else "Sem atividade no período"
     )
     desc_text = escape(
-        f"Total de {total_fmt} contribuições em {active_days} dias ativos nos últimos 12 meses. "
-        f"Nos últimos 6 meses: média semanal de {avg_fmt}, pico semanal de {peak_fmt}. {wd_footer}."
+        f"Nos últimos 6 meses: {window_total_fmt} contribuições ({total_fmt} em 12 meses), "
+        f"média semanal de {avg_fmt}, pico semanal de {peak_fmt}. {wd_footer}."
     )
 
     kpis = [
-        (24, "CONTRIBUIÇÕES (12M)", total_fmt, f" · {active_days} dias"),
+        (24, "CONTRIBUIÇÕES (6M)", window_total_fmt, f" · {total_fmt} em 12m"),
         (236, "MÉDIA SEMANAL (6M)", avg_fmt, f" · últ. 4 sem. {sma_last_fmt}"),
         (448, "SEMANA DE PICO (6M)", peak_fmt, f" · {peak_sub}"),
     ]
