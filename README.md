@@ -36,45 +36,54 @@ Combino desenvolvimento de software e Estatística para construir APIs, aplicaç
 
 <table width="100%">
   <tr>
-    <td valign="top" width="50%">
+    <td valign="top" colspan="2">
+      <a href="https://horariosufpb.jonhvito.com.br/"><img src="./assets/projetos/horarios-ufpb.png" alt="Página inicial do Horários UFPB, com o código 24M23 transformado em uma grade de aulas" width="100%" /></a><br />
       <strong><a href="https://horariosufpb.jonhvito.com.br/">Horários UFPB</a></strong><br />
-      Montagem e consulta de grades de horários da UFPB com detecção de conflitos em tempo real e exportação.<br /><br />
-      <code>Django</code> <code>React</code> <code>TypeScript</code> <code>Vite</code> <code>Zustand</code> <code>PostgreSQL</code><br /><br />
-      <a href="https://horariosufpb.jonhvito.com.br/">Aplicação</a> · <a href="https://github.com/jonhvito/horario">Código</a> · <a href="https://jonhvito.com.br/pt/projects/horarios-ufpb">Detalhes</a>
+      Transforma os códigos do SIGAA em uma grade de aulas. Lê o atestado de matrícula, calcula notas e CRA pelas regras da UFPB, sincroniza com o Google Agenda e mostra a grade dos amigos. Funciona com ou sem conta. Projeto independente, sem vínculo oficial com a universidade.<br /><br />
+      <code>Django</code> <code>React</code> <code>TypeScript</code> <code>Vite</code> <code>Zustand</code> <code>PostgreSQL</code> <code>Docker</code> <code>GitHub&nbsp;Actions</code><br /><br />
+      <a href="https://horariosufpb.jonhvito.com.br/">Aplicação</a> · <a href="https://jonhvito.com.br/pt/projects/horarios-ufpb">Detalhes</a> · <a href="https://github.com/jonhvito/horario">Primeira versão (2025)</a>
     </td>
+  </tr>
+  <tr>
     <td valign="top" width="50%">
       <strong><a href="https://futscope.jonhvito.com.br/">FutScope</a></strong><br />
       Análise estatística de partidas de futebol com estimativas por modelo de Poisson, cache e fallback.<br /><br />
       <code>Django</code> <code>Python</code> <code>React</code> <code>TypeScript</code> <code>Vite</code> <code>Docker</code><br /><br />
       <a href="https://futscope.jonhvito.com.br/">Aplicação</a> · <a href="https://jonhvito.com.br/pt/projects/futscope">Detalhes</a>
     </td>
-  </tr>
-  <tr>
     <td valign="top" width="50%">
       <strong><a href="https://churnlens.jonhvito.com.br/">ChurnLens</a></strong><br />
       Estudo de segmentação RFM sobre a base pública da Olist por regras explícitas, com painel estático interativo e CSV.<br /><br />
       <code>Python</code> <code>pandas</code> <code>Chart.js</code> <code>Tailwind&nbsp;CSS</code> <code>pytest</code><br /><br />
       <a href="https://churnlens.jonhvito.com.br/">Aplicação</a> · <a href="https://github.com/jonhvito/ChurnLens">Código</a>
     </td>
+  </tr>
+  <tr>
     <td valign="top" width="50%">
       <strong><a href="https://horizonte-financeiro-portfolio.vercel.app/app/">Horizonte Financeiro</a></strong><br />
       Demonstração de finanças pessoais com receitas, despesas, cartões e parcelamentos em sessão local.<br /><br />
       <code>Next.js</code> <code>React</code> <code>TypeScript</code> <code>Tailwind&nbsp;CSS</code><br /><br />
       <a href="https://horizonte-financeiro-portfolio.vercel.app/app/">Aplicação</a> · <a href="https://jonhvito.com.br/pt/projects/horizonte-financeiro">Detalhes</a>
     </td>
-  </tr>
-  <tr>
     <td valign="top" width="50%">
       <strong><a href="https://jonhvito-projeto-streamlit-main-udv4s8.streamlit.app/">Dashboard de Usinas de Energia</a></strong><br />
       Exploração de dados ANEEL/SIGA com filtros dinâmicos, mapas Folium e análise espacial ESDA (Moran e LISA).<br /><br />
       <code>Python</code> <code>Streamlit</code> <code>pandas</code> <code>GeoPandas</code> <code>PySAL</code><br /><br />
       <a href="https://jonhvito-projeto-streamlit-main-udv4s8.streamlit.app/">Aplicação</a> · <a href="https://github.com/jonhvito/projeto_streamlit">Código</a>
     </td>
+  </tr>
+  <tr>
     <td valign="top" width="50%">
       <strong><a href="https://jonhvito.github.io/Binomial/">Calculadora Binomial</a></strong><br />
       Cálculo exato de probabilidades binomiais, validação de aproximações Poisson/Normal, Chart.js e KaTeX.<br /><br />
       <code>React</code> <code>TypeScript</code> <code>Vite</code> <code>Chart.js</code> <code>KaTeX</code> <code>Vitest</code><br /><br />
       <a href="https://jonhvito.github.io/Binomial/">Aplicação</a> · <a href="https://github.com/jonhvito/Binomial">Código</a>
+    </td>
+    <td valign="top" width="50%">
+      <strong><a href="https://jonhvito.github.io/pratica-python-basico/">Python, de cabeça</a></strong><br />
+      Prática de Python no navegador, sem cadastro, com 136 atividades, correção de código e revisão espaçada.<br /><br />
+      <code>Python</code> <code>JavaScript</code> <code>Pyodide</code><br /><br />
+      <a href="https://jonhvito.github.io/pratica-python-basico/">Aplicação</a> · <a href="https://github.com/jonhvito/pratica-python-basico">Código</a> · <a href="https://jonhvito.com.br/pt/projects/python-de-cabeca">Detalhes</a>
     </td>
   </tr>
 </table>
@@ -159,7 +168,7 @@ O código destes projetos é privado. As telas abaixo usam dados fictícios, cri
 </details>
 
 <p>
-  Veja também o projeto de estudo <a href="https://jonhvito.github.io/pratica-python-basico/"><strong>Python, de cabeça</strong></a> (<a href="https://github.com/jonhvito/pratica-python-basico">código</a> · <a href="https://jonhvito.com.br/pt/projects/python-de-cabeca">detalhes</a>) e o catálogo completo com os 19 projetos em <a href="https://jonhvito.com.br/pt/projects">jonhvito.com.br/pt/projects</a>.
+  Veja o catálogo completo com os 19 projetos em <a href="https://jonhvito.com.br/pt/projects">jonhvito.com.br/pt/projects</a>.
 </p>
 
 ## Atividade
