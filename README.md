@@ -39,7 +39,7 @@ Combino desenvolvimento de software e Estatística para construir APIs, aplicaç
     <td valign="top" colspan="2">
       <a href="https://horariosufpb.jonhvito.com.br/"><img src="./assets/projetos/horarios-ufpb.png" alt="Página inicial do Horários UFPB, com o código 24M23 transformado em uma grade de aulas" width="100%" /></a><br />
       <strong><a href="https://horariosufpb.jonhvito.com.br/">Horários UFPB</a></strong><br />
-      Transforma os códigos do SIGAA em uma grade de aulas. Lê o atestado de matrícula, calcula notas e CRA pelas regras da UFPB, sincroniza com o Google Agenda e mostra a grade dos amigos. Funciona com ou sem conta. Projeto independente, sem vínculo oficial com a universidade.<br /><br />
+      Transforma os códigos do SIGAA em uma grade de aulas. Lê o atestado de matrícula, calcula notas e CRA pelas regras da UFPB, sincroniza com o Google Agenda e mostra a grade dos amigos e os horários livres em comum. Funciona com ou sem conta. Projeto independente, sem vínculo oficial com a universidade.<br /><br />
       <code>Django</code> <code>React</code> <code>TypeScript</code> <code>Vite</code> <code>Zustand</code> <code>PostgreSQL</code> <code>Docker</code> <code>GitHub&nbsp;Actions</code><br /><br />
       <a href="https://horariosufpb.jonhvito.com.br/">Aplicação</a> · <a href="https://jonhvito.com.br/pt/projects/horarios-ufpb">Detalhes</a> · <a href="https://github.com/jonhvito/horario">Primeira versão (2025)</a>
     </td>
